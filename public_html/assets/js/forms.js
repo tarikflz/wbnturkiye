@@ -54,6 +54,20 @@
       target.focus({ preventScroll: true });
       return;
     }
+    if (form.hasAttribute('data-plain-success')) {
+      // Sade teşekkür metni: form ve üstündeki başlık kalkar, yalnızca mesaj görünür.
+      const heading = hide.previousElementSibling;
+      if (heading && heading.classList.contains('form-heading')) heading.style.display = 'none';
+      const box = document.createElement('div');
+      box.className = 'form-thanks';
+      box.setAttribute('role', 'status');
+      box.textContent = message;
+      box.tabIndex = -1;
+      hide.insertAdjacentElement('afterend', box);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      box.focus({ preventScroll: true });
+      return;
+    }
     const box = document.createElement('div');
     box.className = 'form-success';
     box.setAttribute('role', 'status');

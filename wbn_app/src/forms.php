@@ -102,6 +102,25 @@ function member_mail_rows(array $d): array
     ];
 }
 
+/** Başvuru sonrası ekranda görünen sade teşekkür metni (satır sonları ekranda korunur). */
+function thanks_message(string $formName): string
+{
+    return "WBN Türkiye $formName başvurunuz alınmıştır. Teşekkür ederiz.\nSevgilerimizle,\nWBN Türkiye";
+}
+
+/** Yeni üye başvurusu yapana giden otomatik e-posta. */
+function send_application_auto_reply(string $to, string $fullName): void
+{
+    $html = mail_layout(
+        '<p>Merhaba ' . e($fullName) . ',</p>'
+        . '<p>WBN Türkiye\'ye gösterdiğiniz ilgi ve üyelik başvurunuz için teşekkür ederiz.</p>'
+        . '<p>Başvurunuz tarafımıza ulaşmıştır. Değerlendirme sürecinin ardından sizinle iletişime geçeceğiz.</p>'
+        . '<p>İlginiz için teşekkür eder, güzel bir birlikteliğin başlangıcı olmasını dileriz.</p>'
+        . '<p>Sevgilerimizle,<br>WBN Türkiye</p>'
+    );
+    send_mail([$to], 'WBN Türkiye | Yeni Üye Başvuru Formu', $html);
+}
+
 function send_auto_reply(string $to, string $fullName, string $formName): void
 {
     $html = mail_layout(
@@ -122,9 +141,9 @@ function handle_application(array $input): array
     $rows = ['Başvuru No' => $ref] + member_mail_rows($d);
     $rows = array_slice($rows, 0, 4, true) + ['Referans' => $d['reference']] + array_slice($rows, 4, null, true);
     send_mail(config('notify.default'), 'WBN Türkiye | Yeni Üye Başvuru Formu', mail_table('Yeni Üye Başvurusu', $rows), $d['email']);
-    send_auto_reply($d['email'], $d['full_name'], 'Yeni Üye Başvuru Formu');
+    send_application_auto_reply($d['email'], $d['full_name']);
 
-    return ['ok' => true, 'message' => 'Başvurunuz alındı. Teşekkür ederiz.', 'ref' => $ref];
+    return ['ok' => true, 'message' => thanks_message('Yeni Üye Başvuru Formu'), 'ref' => $ref];
 }
 
 function handle_member_update(array $input): array
@@ -138,7 +157,7 @@ function handle_member_update(array $input): array
     send_mail(config('notify.default'), 'WBN Türkiye | Üye Bilgi Güncelleme Formu', mail_table('Üye Bilgi Güncellemesi', $rows), $d['email']);
     send_auto_reply($d['email'], $d['full_name'], 'Üye Bilgi Güncelleme Formu');
 
-    return ['ok' => true, 'message' => 'Bilgileriniz güncellendi. Teşekkür ederiz.', 'ref' => $ref];
+    return ['ok' => true, 'message' => thanks_message('Üye Bilgi Güncelleme Formu'), 'ref' => $ref];
 }
 
 function handle_corporate_application(array $input): array
@@ -167,7 +186,7 @@ function handle_corporate_application(array $input): array
         'Başvuru Sahibi E-Mail Adresi' => $d['email'],
     ]), $d['email']);
 
-    return ['ok' => true, 'message' => 'Başvurunuz alındı. Teşekkür ederiz.', 'ref' => $ref];
+    return ['ok' => true, 'message' => thanks_message('Kurumsal Üyelik Başvuru Formu'), 'ref' => $ref];
 }
 
 function handle_receipt(array $input, ?array $file): array

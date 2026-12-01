@@ -46,6 +46,10 @@ try {
         $method === 'GET' && $path === '/receipts' => admin_list('list_receipts'),
         $method === 'GET' && $path === '/mail-templates' => admin_list('list_mail_templates'),
         $method === 'GET' && $path === '/nodyo-members' => admin_list('list_nodyo_members'),
+        $method === 'GET' && $path === '/nodyo-allowlist' => admin_list('list_nodyo_allowlist'),
+        $method === 'POST' && $path === '/nodyo-allowlist' => (function () { require_admin(true); return create_nodyo_allowlist_entry(request_body()); })(),
+        $method === 'GET' && $path === '/events' => admin_list('list_events'),
+        $method === 'POST' && $path === '/events' => (function () { require_admin(true); return create_event(request_body()); })(),
 
         default => null,
     };
@@ -60,7 +64,19 @@ try {
             require_admin(true);
             $result = save_mail_template($m[1], request_body());
         }
-        if ($method === 'DELETE' && preg_match('#^/(applications|member-updates|corporate-applications|receipts|nodyo-members)/([A-Z0-9-]+)$#', $path, $m)) {
+        if ($method === 'PUT' && preg_match('#^/nodyo-allowlist/([A-Z0-9-]+)$#', $path, $m)) {
+            require_admin(true);
+            $result = update_nodyo_allowlist_entry($m[1], request_body());
+        }
+        if ($method === 'POST' && preg_match('#^/nodyo-members/([A-Z0-9-]+)/(approve|reject)$#', $path, $m)) {
+            require_admin(true);
+            $result = decide_nodyo_member($m[1], $m[2] === 'approve' ? 'approved' : 'rejected');
+        }
+        if ($method === 'PUT' && preg_match('#^/events/([A-Z0-9-]+)$#', $path, $m)) {
+            require_admin(true);
+            $result = update_event($m[1], request_body());
+        }
+        if ($method === 'DELETE' && preg_match('#^/(applications|member-updates|corporate-applications|receipts|nodyo-members|nodyo-allowlist|events)/([A-Z0-9-]+)$#', $path, $m)) {
             require_admin(true);
             $result = soft_delete_record($m[1], $m[2]);
         }

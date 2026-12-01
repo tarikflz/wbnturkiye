@@ -108,15 +108,9 @@ layout_start([
         </form>
       </div>
 
-      <div class="success" id="successMessage">
-        <div class="success-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-            <path d="m5 12 4 4L19 6"></path>
-          </svg>
-        </div>
-        <h3>Teşekkür ederiz</h3>
-        <p>Kurumsal üyelik başvurunuz alınmıştır.</p>
-      </div>
+      <div class="form-thanks" id="successMessage" style="display:none">WBN Türkiye Kurumsal Üyelik Başvuru Formu başvurunuz alınmıştır. Teşekkür ederiz.
+Sevgilerimizle,
+WBN Türkiye</div>
     </section>
   </div>
 </main>

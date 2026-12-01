@@ -47,7 +47,7 @@ layout_start([
         <p>Zorunlu alanlar yıldız (*) ile işaretlenmiştir.</p>
       </div>
 
-      <form id="wbnUpdateForm" data-api="/api/member-updates">
+      <form id="wbnUpdateForm" data-api="/api/member-updates" data-plain-success>
         <div class="hp-field" aria-hidden="true">
           <label>Bu alanı boş bırakın <input type="text" name="_hp" tabindex="-1" autocomplete="off"></label>
         </div>

@@ -85,7 +85,39 @@ function nodyo_onboard(string $userId, string $fullName): bool
     return false;
 }
 
-/** Üyelik formu: kayıt/giriş için doğrulama bağlantısı gönderir. Yanıt, e-postanın kayıtlı olup olmadığını belli etmez. */
+/** E-posta izinli listede aktif mi? (büyük/küçük harf ve boşluktan etkilenmez) */
+function nodyo_email_allowed(string $email): bool
+{
+    $stmt = db()->prepare("SELECT 1 FROM nodyo_allowlist WHERE email = ? AND status = 'active' AND deleted_at IS NULL");
+    $stmt->execute([mb_strtolower(trim($email))]);
+    return (bool) $stmt->fetchColumn();
+}
+
+/** Tek kullanımlık giriş bağlantısını üretip e-postayla gönderir. Saatlik limit aşıldıysa göndermez; true = gönderildi ya da limit nedeniyle atlandı. */
+function nodyo_send_login_link(int $memberId, string $email, string $name): bool
+{
+    $recent = db()->prepare('SELECT COUNT(*) FROM nodyo_login_tokens WHERE member_id = ? AND created_at > (NOW() - INTERVAL 1 HOUR)');
+    $recent->execute([$memberId]);
+    if ((int) $recent->fetchColumn() >= NODYO_MAIL_LIMIT) {
+        return true;
+    }
+    $token = bin2hex(random_bytes(32));
+    db()->prepare('INSERT INTO nodyo_login_tokens (member_id, token_hash, expires_at) VALUES (?, ?, NOW() + INTERVAL ? SECOND)')
+        ->execute([$memberId, hash('sha256', $token), NODYO_TOKEN_TTL]);
+
+    $link = url('/danismanlik-giris?token=' . $token);
+    return send_mail([$email], 'WBN Türkiye | Giriş Bağlantınız', mail_layout(
+        '<p>Merhaba ' . e($name) . ',</p>'
+        . '<p>Uzman danışmanlığı hizmetine erişmek için aşağıdaki bağlantıyı kullanın. Bağlantı tek kullanımlıktır ve 30 dakika geçerlidir.</p>'
+        . '<p style="margin:24px 0"><a href="' . e($link) . '" style="background:#3A1044;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Giriş Yap</a></p>'
+        . '<p style="font-size:13px;color:#6F5D76">Bu talebi siz yapmadıysanız bu e-postayı yok sayabilirsiniz.</p>'
+    ));
+}
+
+/**
+ * Üyelik formu. E-posta izinli listede aktifse giriş bağlantısı gönderilir; değilse başvuru "pending" kalır
+ * ve yönetim panelinde onay bekler (kişiye mail gitmez, ekibe bildirim gider).
+ */
 function handle_nodyo_signup(array $input): array
 {
     guard_public_form($input);
@@ -98,46 +130,146 @@ function handle_nodyo_signup(array $input): array
         throw new HttpError(422, 'Lütfen işaretli alanları kontrol edin.', ['full_name' => 'En az 2 karakter olmalıdır.']);
     }
     $email = mb_strtolower($d['email']);
+    $allowed = nodyo_email_allowed($email);
 
     $stmt = db()->prepare('SELECT * FROM nodyo_members WHERE email = ?');
     $stmt->execute([$email]);
     $member = $stmt->fetch();
 
+    $notify = false; // ekibe "yeni başvuru" bildirimi
     if (!$member) {
         [$id] = db_insert('nodyo_members', [
             'full_name' => $d['full_name'], 'email' => $email, 'kvkk' => 1, 'ip' => client_ip(),
+            'access_status' => $allowed ? 'approved' : 'pending',
         ], 'NDY');
-        $isNew = true;
+        $notify = true;
+        $name = $d['full_name'];
     } else {
         $id = (int) $member['id'];
-        $isNew = false;
+        $name = $member['full_name'];
         if ($member['deleted_at'] !== null) {
             db()->prepare('UPDATE nodyo_members SET deleted_at = NULL, deleted_by = NULL WHERE id = ?')->execute([$id]);
+            $notify = true;
+        }
+        if ($allowed && $member['access_status'] !== 'approved') {
+            db()->prepare("UPDATE nodyo_members SET access_status = 'approved' WHERE id = ?")->execute([$id]);
+        } elseif (!$allowed && $member['access_status'] === 'approved') {
+            // Listeden çıkarılmış (inactive/silinmiş) kişi tekrar onay beklesin.
+            db()->prepare("UPDATE nodyo_members SET access_status = 'pending', decided_at = NULL, decided_by = NULL WHERE id = ?")->execute([$id]);
+            $notify = true;
         }
     }
 
-    $recent = db()->prepare('SELECT COUNT(*) FROM nodyo_login_tokens WHERE member_id = ? AND created_at > (NOW() - INTERVAL 1 HOUR)');
-    $recent->execute([$id]);
-    if ((int) $recent->fetchColumn() < NODYO_MAIL_LIMIT) {
-        $token = bin2hex(random_bytes(32));
-        db()->prepare('INSERT INTO nodyo_login_tokens (member_id, token_hash, expires_at) VALUES (?, ?, NOW() + INTERVAL ? SECOND)')
-            ->execute([$id, hash('sha256', $token), NODYO_TOKEN_TTL]);
-
-        $name = $member['full_name'] ?? $d['full_name'];
-        $link = url('/danismanlik-giris?token=' . $token);
-        send_mail([$email], 'WBN Türkiye | Giriş Bağlantınız', mail_layout(
-            '<p>Merhaba ' . e($name) . ',</p>'
-            . '<p>Uzman danışmanlığı hizmetine erişmek için aşağıdaki bağlantıyı kullanın. Bağlantı tek kullanımlıktır ve 30 dakika geçerlidir.</p>'
-            . '<p style="margin:24px 0"><a href="' . e($link) . '" style="background:#3A1044;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Giriş Yap</a></p>'
-            . '<p style="font-size:13px;color:#6F5D76">Bu talebi siz yapmadıysanız bu e-postayı yok sayabilirsiniz.</p>'
-        ));
-        if ($isNew) {
-            send_mail(config('notify.default'), 'WBN Türkiye | Yeni Nodyo Kaydı',
-                mail_table('Yeni Nodyo Kaydı', ['Ad Soyad' => $d['full_name'], 'E-posta' => $email]));
+    if (!$allowed) {
+        $current = $member['access_status'] ?? 'pending';
+        if ($notify && $current !== 'rejected') {
+            send_mail(config('notify.default'), 'WBN Türkiye | Yeni Nodyo Erişim Başvurusu',
+                mail_table('Yeni Nodyo Erişim Başvurusu (listede yok)', ['Ad Soyad' => $d['full_name'], 'E-posta' => $email]));
         }
+        return ['ok' => true, 'pending' => true, 'message' => 'Başvurunuz alındı. Üyeliğiniz doğrulandığında giriş bağlantısı e-posta adresinize gönderilecektir.'];
+    }
+
+    nodyo_send_login_link($id, $email, $name);
+    if ($notify && !$member) {
+        send_mail(config('notify.default'), 'WBN Türkiye | Yeni Nodyo Kaydı',
+            mail_table('Yeni Nodyo Kaydı', ['Ad Soyad' => $d['full_name'], 'E-posta' => $email]));
     }
 
     return ['ok' => true, 'message' => 'Doğrulama bağlantısı ' . $email . ' adresine gönderildi. Lütfen e-postanızı kontrol edin (gelmezse spam klasörüne bakın).'];
+}
+
+/** Yönetim: bekleyen Nodyo başvurusunu onaylar (listeye ekler ve giriş bağlantısı yollar) ya da reddeder. Karar bir kez verilir. */
+function decide_nodyo_member(string $ref, string $decision): array
+{
+    $stmt = db()->prepare('SELECT * FROM nodyo_members WHERE ref = ? AND deleted_at IS NULL');
+    $stmt->execute([$ref]);
+    $m = $stmt->fetch();
+    if (!$m) {
+        throw new HttpError(404, 'Başvuru bulunamadı.');
+    }
+    if ($m['access_status'] !== 'pending') {
+        throw new HttpError(409, 'Bu başvuru için daha önce karar verilmiş.');
+    }
+
+    $emailStatus = null;
+    if ($decision === 'approved') {
+        $row = db()->prepare('SELECT id FROM nodyo_allowlist WHERE email = ?');
+        $row->execute([$m['email']]);
+        if ($row->fetchColumn()) {
+            db()->prepare("UPDATE nodyo_allowlist SET status = 'active', deleted_at = NULL, deleted_by = NULL WHERE email = ?")->execute([$m['email']]);
+        } else {
+            db_insert('nodyo_allowlist', [
+                'full_name' => $m['full_name'], 'email' => $m['email'], 'status' => 'active', 'source' => 'approval',
+            ], 'NAL');
+        }
+    }
+    db()->prepare('UPDATE nodyo_members SET access_status = ?, decided_at = NOW(), decided_by = ? WHERE id = ?')
+        ->execute([$decision, current_admin(), $m['id']]);
+    if ($decision === 'approved') {
+        $emailStatus = nodyo_send_login_link((int) $m['id'], $m['email'], $m['full_name']) ? 'sent' : 'error';
+    }
+
+    $at = db()->prepare('SELECT decided_at FROM nodyo_members WHERE id = ?');
+    $at->execute([$m['id']]);
+    return [
+        'id' => $ref,
+        'access_status' => $decision,
+        'email_status' => $emailStatus,
+        'decided_at' => iso_date($at->fetchColumn() ?: null),
+        'decided_by' => current_admin(),
+    ];
+}
+
+/** İzinli liste için doğrulanmış satır. */
+function nodyo_allowlist_row(array $input): array
+{
+    $d = validate($input, [
+        'full_name' => ['required', 'max:64'],
+        'email' => ['required', 'email', 'max:190'],
+        'company' => ['max:190'],
+        'title' => ['max:190'],
+        'status' => ['in:active|inactive'],
+    ]);
+    return [
+        'full_name' => $d['full_name'], 'email' => mb_strtolower($d['email']),
+        'company' => $d['company'], 'title' => $d['title'], 'status' => $d['status'] ?: 'active',
+    ];
+}
+
+function create_nodyo_allowlist_entry(array $input): array
+{
+    $row = nodyo_allowlist_row($input);
+    $stmt = db()->prepare('SELECT id, ref, deleted_at FROM nodyo_allowlist WHERE email = ?');
+    $stmt->execute([$row['email']]);
+    $old = $stmt->fetch();
+    if ($old && $old['deleted_at'] === null) {
+        throw new HttpError(409, 'Bu e-posta zaten listede.', ['email' => 'Bu e-posta zaten listede.']);
+    }
+    if ($old) { // silinmiş kaydı yeniden etkinleştir
+        db()->prepare('UPDATE nodyo_allowlist SET full_name = ?, company = ?, title = ?, status = ?, source = ?, deleted_at = NULL, deleted_by = NULL WHERE id = ?')
+            ->execute([$row['full_name'], $row['company'], $row['title'], $row['status'], 'manual', $old['id']]);
+        return ['ok' => true, 'id' => $old['ref']];
+    }
+    [, $ref] = db_insert('nodyo_allowlist', $row + ['source' => 'manual'], 'NAL');
+    return ['ok' => true, 'id' => $ref];
+}
+
+function update_nodyo_allowlist_entry(string $ref, array $input): array
+{
+    $row = nodyo_allowlist_row($input);
+    $dupe = db()->prepare('SELECT 1 FROM nodyo_allowlist WHERE email = ? AND ref <> ?');
+    $dupe->execute([$row['email'], $ref]);
+    if ($dupe->fetchColumn()) {
+        throw new HttpError(409, 'Bu e-posta zaten listede.', ['email' => 'Bu e-posta zaten listede.']);
+    }
+    $exists = db()->prepare('SELECT 1 FROM nodyo_allowlist WHERE ref = ? AND deleted_at IS NULL');
+    $exists->execute([$ref]);
+    if (!$exists->fetchColumn()) {
+        throw new HttpError(404, 'Kayıt bulunamadı.');
+    }
+    $set = implode(', ', array_map(fn ($c) => "$c = :$c", array_keys($row)));
+    db()->prepare("UPDATE nodyo_allowlist SET $set WHERE ref = :_ref")->execute($row + ['_ref' => $ref]);
+    return ['ok' => true, 'id' => $ref];
 }
 
 /** Doğrulama bağlantısındaki "Devam" butonu: tokenı tüketir, Nodyo hesabını hazırlar ve SSO adresini döner. */
@@ -167,6 +299,9 @@ function handle_nodyo_continue(array $input): array
         $member = $stmt->fetch();
         if (!$member) {
             throw new HttpError(404, 'Kayıt bulunamadı.');
+        }
+        if ($member['access_status'] !== 'approved' || !nodyo_email_allowed($member['email'])) {
+            throw new HttpError(403, 'Bu hesap için erişim izni bulunmuyor.');
         }
 
         $userId = $member['nodyo_user_id'];

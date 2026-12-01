@@ -96,7 +96,7 @@ header('X-Robots-Tag: noindex, nofollow');
             <circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 5.5a3 3 0 0 1 0 5M18 14.3c1.8.7 3 2.5 3 4.7"/>
           </svg>
         </span>
-        Nodyo Üyeleri
+        Nodyo Erişimi
       </span>
       <span class="nav-badge" id="nodyoCount">0</span>
     </button>
@@ -110,6 +110,19 @@ header('X-Robots-Tag: noindex, nofollow');
         </span>
         Nodyo Görüşmeleri
       </span>
+    </button>
+
+    <div class="menu-label" style="margin-top:22px">Site İçeriği</div>
+    <button class="nav-item nav-item-secondary" id="eventsTab">
+      <span class="nav-left">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>
+          </svg>
+        </span>
+        Etkinlikler
+      </span>
+      <span class="nav-badge" id="eventCount">0</span>
     </button>
 
     <div class="sidebar-user">
@@ -546,29 +559,99 @@ header('X-Robots-Tag: noindex, nofollow');
     <section class="view" id="nodyoView">
       <div class="page-top">
         <div>
-          <h1>Nodyo Üyeleri</h1>
-          <p>wbnturkiye.com üzerinden Nodyo için kayıt olan kullanıcılar. E-posta doğrulaması yapılanlar Nodyo'ya giriş yapabilmiştir.</p>
+          <h1>Nodyo Erişimi</h1>
+          <p>Uzman danışmanlığına yalnızca izinli listedeki (aktif) e-postalar giriş bağlantısı alır. Listede olmayanların başvurusu burada onayınızı bekler; onayladığınız kişi listeye eklenir ve giriş bağlantısı e-postayla gönderilir.</p>
         </div>
       </div>
       <div class="toolbar">
-        <div class="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
-          <input type="search" id="nodyoSearchInput" placeholder="Ad veya e-posta ara">
+        <div style="display:flex;gap:8px">
+          <button class="view-btn is-on" id="nodyoPaneAccessBtn" type="button">Başvurular</button>
+          <button class="view-btn" id="nodyoPaneListBtn" type="button">İzinli Liste</button>
         </div>
       </div>
-      <div class="table-card">
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Kayıt Tarihi</th><th>Adı Soyadı</th><th>E-posta Adresi</th><th>E-posta Doğrulama</th>
-                <th>Nodyo Hesabı</th><th>Son Nodyo Girişi</th><th>Giriş Sayısı</th><th></th>
-              </tr>
-            </thead>
-            <tbody id="nodyoRows"></tbody>
-          </table>
+
+      <div id="nodyoAccessPane">
+        <div class="toolbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+            <input type="search" id="nodyoSearchInput" placeholder="Ad veya e-posta ara">
+          </div>
+          <select id="nodyoAccessFilter" class="view-btn" aria-label="Durum">
+            <option value="pending">Bekleyen</option>
+            <option value="approved">Onaylanan</option>
+            <option value="rejected">Reddedilen</option>
+            <option value="">Tümü</option>
+          </select>
         </div>
-        <div class="empty" id="nodyoEmptyState">Kayıt bulunamadı.</div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kayıt Tarihi</th><th>Adı Soyadı</th><th>E-posta Adresi</th><th>Erişim</th>
+                  <th>Karar</th><th>Son Nodyo Girişi</th><th>Giriş Sayısı</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="nodyoRows"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="nodyoEmptyState">Kayıt bulunamadı.</div>
+        </div>
+      </div>
+
+      <div id="nodyoListPane" hidden>
+        <div class="toolbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+            <input type="search" id="allowSearchInput" placeholder="Ad, firma veya e-posta ara">
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="allowStatusFilter" class="view-btn" aria-label="Durum">
+              <option value="">Tümü</option>
+              <option value="active" selected>Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+            <button class="view-btn" id="allowBulkButton" type="button">Toplu ekle</button>
+            <button class="approve-btn" id="allowNewButton" type="button" style="width:auto;padding:0 22px">+ Kişi ekle</button>
+          </div>
+        </div>
+        <div class="table-card" id="allowListCard">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Adı Soyadı</th><th>Firma / Unvan</th><th>E-posta Adresi</th><th>Durum</th><th>Kaynak</th><th></th></tr></thead>
+              <tbody id="allowRows"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="allowEmptyState">Kayıt bulunamadı.</div>
+        </div>
+
+        <article class="panel" id="allowFormPanel" hidden>
+          <div class="panel-head"><div><h2 id="allowFormTitle">Kişi Ekle</h2></div></div>
+          <form class="panel-body event-form" id="allowForm" novalidate>
+            <label>Ad Soyad *<input name="full_name" maxlength="64" required></label>
+            <label>E-posta *<input type="email" name="email" maxlength="190" required></label>
+            <label>Firma<input name="company" maxlength="190"></label>
+            <label>Unvan<input name="title" maxlength="190"></label>
+            <label>Durum
+              <select name="status"><option value="active">Active (giriş yapabilir)</option><option value="inactive">Inactive (giriş yapamaz)</option></select></label>
+            <div class="event-form-actions">
+              <button type="button" class="back-btn" id="allowCancelButton">Vazgeç</button>
+              <button type="submit" class="approve-btn" style="width:auto;padding:0 26px">Kaydet</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel" id="allowBulkPanel" hidden>
+          <div class="panel-head"><div><h2>Toplu Ekle</h2></div></div>
+          <form class="panel-body event-form" id="allowBulkForm">
+            <label>Kişiler <small>Her satır bir kişi: <code>Ad Soyad, e-posta, firma, unvan</code> (firma ve unvan boş bırakılabilir). Excel'den kopyalanan satırlar da kabul edilir. Listede olan e-postalar atlanır.</small>
+              <textarea name="bulk" rows="10"></textarea></label>
+            <div class="event-form-actions">
+              <button type="button" class="back-btn" id="allowBulkCancel">Vazgeç</button>
+              <button type="submit" class="approve-btn" style="width:auto;padding:0 26px">Ekle</button>
+            </div>
+          </form>
+        </article>
       </div>
     </section>
 
@@ -584,6 +667,49 @@ header('X-Robots-Tag: noindex, nofollow');
       </div>
     </section>
 
+    <section class="view" id="eventsView">
+      <div class="page-top">
+        <div>
+          <h1>Etkinlikler</h1>
+          <p>"Yaklaşan Etkinlikler" sayfasında görünen kartlar. Tarihi geçen etkinlikler kendiliğinden "Geçmiş Etkinlikler" sayfasına taşınır. Kaydettiğiniz değişiklik sitede hemen yayınlanır.</p>
+        </div>
+        <button class="approve-btn" id="eventNewButton" style="width:auto;padding:0 22px">+ Yeni Etkinlik</button>
+      </div>
+
+      <div class="table-card" id="eventListCard">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Tarih</th><th>Etkinlik</th><th>Kayıt Bağlantısı</th><th></th></tr></thead>
+            <tbody id="eventRows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="eventEmptyState">Henüz etkinlik yok.</div>
+      </div>
+
+      <article class="panel" id="eventFormPanel" hidden>
+        <div class="panel-head"><div><h2 id="eventFormTitle">Yeni Etkinlik</h2></div></div>
+        <form class="panel-body event-form" id="eventForm" novalidate>
+          <label>Etkinlik tarihi (sıralama için) *<input type="date" name="event_date" required></label>
+          <label>Bitiş tarihi <small>Çok günlü/haftalı programlarda doldurun; bu tarih geçince etkinlik "Geçmiş Etkinlikler"e taşınır. Boşsa etkinlik tarihi esas alınır.</small><input type="date" name="end_date"></label>
+          <label>Başlık *<input name="title" maxlength="150" placeholder="WBN CONNECT |" required></label>
+          <label>Başlığın ikinci satırı (mor)<input name="title_accent" maxlength="190" placeholder="FUTURE IN ACTION"></label>
+          <label>Alt başlık<input name="subtitle" maxlength="190" placeholder="Yapay Zekâ ve Sürdürülebilirlik"></label>
+          <label>Tarih / saat metni *<input name="date_text" maxlength="190" placeholder="10 Aralık 2026 | 16.00–20.00" required></label>
+          <label>Yer veya ek bilgi<input name="location_text" maxlength="250" placeholder="Mutfak Sanatları Akademisi – Maslak İstanbul"></label>
+          <label>Kısa açıklama<textarea name="summary" rows="3" maxlength="2000"></textarea></label>
+          <label>Program <small>Her satır bir madde: <code>saat | başlık | konuşmacı</code>. Saat ve konuşmacı boş bırakılabilir (yalnızca başlık yazın).</small>
+            <textarea name="program_text" rows="7" maxlength="6000" placeholder="16.00–16.45 | Yapay Zekâ ile Geleceği Anlamak | Dr. Ad Soyad · Kurum"></textarea></label>
+          <label>İş birliği satırı<input name="partners" maxlength="250" placeholder="WBN Türkiye | MetropolCard İş Birliği"></label>
+          <label>Ücret bilgisi <small>Kalın yazmak için **iki yıldız** arasına alın.</small><input name="price_text" maxlength="500"></label>
+          <label>Kayıt bağlantısı (https://...)<input type="url" name="register_url" maxlength="300"></label>
+          <div class="event-form-actions">
+            <button type="button" class="back-btn" id="eventCancelButton">Vazgeç</button>
+            <button type="submit" class="approve-btn" id="eventSaveButton" style="width:auto;padding:0 26px">Kaydet</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
   </main>
 </div>
 
@@ -591,5 +717,6 @@ header('X-Robots-Tag: noindex, nofollow');
 
 <script src="/yonetim/assets/admin.js?v=<?= filemtime(__DIR__ . '/assets/admin.js') ?>"></script>
 <script src="/yonetim/assets/nodyo-admin.js?v=<?= filemtime(__DIR__ . '/assets/nodyo-admin.js') ?>"></script>
+<script src="/yonetim/assets/events-admin.js?v=<?= filemtime(__DIR__ . '/assets/events-admin.js') ?>"></script>
 </body>
 </html>

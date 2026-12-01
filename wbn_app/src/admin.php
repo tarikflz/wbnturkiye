@@ -120,6 +120,24 @@ function list_nodyo_members(): array
         'email_verified_at' => iso_date($r['email_verified_at']),
         'last_sso_at' => iso_date($r['last_sso_at']),
         'sso_count' => (int) $r['sso_count'],
+        'access_status' => $r['access_status'],
+        'decided_at' => iso_date($r['decided_at']),
+        'decided_by' => $r['decided_by'],
+    ], $rows);
+}
+
+function list_nodyo_allowlist(): array
+{
+    $rows = db()->query('SELECT * FROM nodyo_allowlist WHERE deleted_at IS NULL ORDER BY full_name ASC, id ASC')->fetchAll();
+    return array_map(fn ($r) => [
+        'id' => $r['ref'],
+        'created_at' => iso_date($r['created_at']),
+        'full_name' => $r['full_name'],
+        'company' => $r['company'],
+        'title' => $r['title'],
+        'email' => $r['email'],
+        'status' => $r['status'],
+        'source' => $r['source'],
     ], $rows);
 }
 
@@ -135,6 +153,8 @@ function soft_delete_record(string $kind, string $ref): array
         'corporate-applications' => 'corporate_applications',
         'receipts' => 'receipts',
         'nodyo-members' => 'nodyo_members',
+        'nodyo-allowlist' => 'nodyo_allowlist',
+        'events' => 'events',
     ][$kind] ?? null;
     if ($table === null) {
         throw new HttpError(404, 'Bulunamadı.');

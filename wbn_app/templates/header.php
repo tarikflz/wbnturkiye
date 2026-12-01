@@ -38,7 +38,10 @@
 <?php endforeach; ?>
 <?php if (login_enabled()): ?>
         <li class="site-nav__item site-nav__login">
-          <a class="site-nav__login-link<?= $active === 'danismanlik' ? ' is-active' : '' ?>" href="/danismanlik"<?= $active === 'danismanlik' ? ' aria-current="page"' : '' ?>>Giriş Yap</a>
+          <a class="site-nav__login-link<?= $active === 'danismanlik' ? ' is-active' : '' ?>" href="/danismanlik"<?= $active === 'danismanlik' ? ' aria-current="page"' : '' ?> aria-label="Nodyo ile giriş yap">
+            <img src="<?= e(asset('img/nodyologo.png')) ?>" alt="" width="417" height="114">
+            <span>Giriş Yap</span>
+          </a>
         </li>
 <?php endif; ?>
       </ul>
