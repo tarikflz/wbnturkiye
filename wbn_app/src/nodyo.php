@@ -166,7 +166,8 @@ function handle_nodyo_signup(array $input): array
             send_mail(config('notify.default'), 'WBN Türkiye | Yeni Nodyo Erişim Başvurusu',
                 mail_table('Yeni Nodyo Erişim Başvurusu (listede yok)', ['Ad Soyad' => $d['full_name'], 'E-posta' => $email]));
         }
-        return ['ok' => true, 'pending' => true, 'message' => 'Başvurunuz alındı. Üyeliğiniz doğrulandığında giriş bağlantısı e-posta adresinize gönderilecektir.'];
+        return ['ok' => true, 'pending' => true, 'title' => 'Başvurunuz alındı',
+            'message' => 'Bu e-posta adresi WBN üye listemizde bulunamadı. Başvurunuzu ekibimize ilettik; üyeliğiniz doğrulandığında giriş bağlantısı bu e-posta adresine gönderilecektir.'];
     }
 
     nodyo_send_login_link($id, $email, $name);

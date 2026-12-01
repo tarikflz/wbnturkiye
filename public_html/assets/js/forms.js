@@ -41,7 +41,7 @@
     (first || box).scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  function showSuccess(form, message) {
+  function showSuccess(form, message, title) {
     const target = form.dataset.success && document.querySelector(form.dataset.success);
     const hide = (form.dataset.hide && document.querySelector(form.dataset.hide)) || form;
     hide.style.display = 'none';
@@ -68,10 +68,16 @@
       box.focus({ preventScroll: true });
       return;
     }
+    if (title) {
+      // Sunucu özel başlık gönderdiyse üstteki form başlığı ("giriş yapın...") kalkar.
+      const heading = hide.previousElementSibling;
+      if (heading && heading.classList.contains('form-heading')) heading.style.display = 'none';
+    }
     const box = document.createElement('div');
     box.className = 'form-success';
     box.setAttribute('role', 'status');
-    box.innerHTML = '<div class="form-success__icon" aria-hidden="true">✓</div><h3>Teşekkür ederiz</h3><p></p>';
+    box.innerHTML = '<div class="form-success__icon" aria-hidden="true">✓</div><h3></h3><p></p>';
+    box.querySelector('h3').textContent = title || 'Teşekkür ederiz';
     box.querySelector('p').textContent = message;
     box.tabIndex = -1;
     hide.insertAdjacentElement('afterend', box);
@@ -109,7 +115,7 @@
         const data = await response.json().catch(() => ({}));
 
         if (response.ok && data.ok) {
-          showSuccess(form, data.message || 'Gönderiminiz alındı.');
+          showSuccess(form, data.message || 'Gönderiminiz alındı.', data.title);
           return;
         }
         showErrors(form, data.message, data.errors);
