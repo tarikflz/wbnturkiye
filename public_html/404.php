@@ -3,7 +3,7 @@ require __DIR__ . '/_app.php';
 
 http_response_code(404);
 layout_start([
-    'title' => 'WBN Türkiye | Sayfa Bulunamadı',
+    'title' => 'WBUZZ NETWORK | Sayfa Bulunamadı',
     'noindex' => true,
 ]);
 ?>

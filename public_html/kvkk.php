@@ -3,8 +3,8 @@ require __DIR__ . '/_app.php';
 
 layout_start([
     'footer_cta' => false, // sayfada zaten katılım çağrısı/form var
-    'title' => 'WBN Türkiye | KVKK ve Gizlilik',
-    'description' => 'WBN Türkiye KVKK ve Gizlilik Politikası: kişisel verilerinizin hangi amaçlarla işlendiği, saklandığı ve haklarınız hakkında bilgi.',
+    'title' => 'WBUZZ NETWORK | KVKK ve Gizlilik',
+    'description' => 'WBUZZ NETWORK KVKK ve Gizlilik Politikası: kişisel verilerinizin hangi amaçlarla işlendiği, saklandığı ve haklarınız hakkında bilgi.',
     'css' => ['pages/kvkk'],
     'active' => 'kvkk',
 ]);
@@ -12,17 +12,17 @@ layout_start([
 <section class="page-hero">
   <div class="container hero-grid">
     <div>
-      <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBN Türkiye logosu" width="188" height="94">
-      <div class="eyebrow">WBN Türkiye</div>
+      <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBUZZ NETWORK logosu" width="188" height="94">
+      <div class="eyebrow">WBUZZ NETWORK</div>
       <h1>KVKK ve Gizlilik</h1>
       <p class="hero-copy">
-        Kişisel verilerinizin güvenliği, gizliliği ve şeffaf biçimde işlenmesi WBN Türkiye için temel öncelikler arasındadır.
+        Kişisel verilerinizin güvenliği, gizliliği ve şeffaf biçimde işlenmesi WBUZZ NETWORK için temel öncelikler arasındadır.
       </p>
     </div>
 
     <aside class="hero-note">
               <p>
-        Bu metin; WBN Türkiye web sitesi, üyelik süreçleri, etkinlik iletişimi ve topluluk faaliyetleri kapsamında paylaşılan kişisel veriler hakkında bilgilendirme amacıyla hazırlanmıştır.
+        Bu metin; WBUZZ NETWORK web sitesi, üyelik süreçleri, etkinlik iletişimi ve topluluk faaliyetleri kapsamında paylaşılan kişisel veriler hakkında bilgilendirme amacıyla hazırlanmıştır.
       </p>
     </aside>
   </div>
@@ -46,22 +46,22 @@ layout_start([
 
     <article class="content-card">
       <div class="intro-block">
-        <h2>WBN Türkiye KVKK Aydınlatma ve Gizlilik Metni</h2>
+        <h2>WBUZZ NETWORK KVKK Aydınlatma ve Gizlilik Metni</h2>
         <p>
-          WBN Türkiye, topluluk üyeleri, aday üyeler, etkinlik katılımcıları, iş ortakları ve web sitesi ziyaretçilerine ait kişisel verilerin 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında hukuka uygun, ölçülü, güvenli ve şeffaf biçimde işlenmesine önem verir.
+          WBUZZ NETWORK, topluluk üyeleri, aday üyeler, etkinlik katılımcıları, iş ortakları ve web sitesi ziyaretçilerine ait kişisel verilerin 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında hukuka uygun, ölçülü, güvenli ve şeffaf biçimde işlenmesine önem verir.
         </p>
       </div>
 
       <section class="policy-section" id="kapsam">
         <h3>1. Kapsam ve Veri Sorumlusu Hakkında</h3>
         <p>
-          Bu metin; WBN Türkiye tarafından yürütülen üyelik, iletişim, etkinlik, networking, mentorluk, eğitim, sosyal etki, iş birliği ve topluluk yönetimi süreçlerinde işlenen kişisel verilere ilişkin genel bilgilendirme sunar.
+          Bu metin; WBUZZ NETWORK tarafından yürütülen üyelik, iletişim, etkinlik, networking, mentorluk, eğitim, sosyal etki, iş birliği ve topluluk yönetimi süreçlerinde işlenen kişisel verilere ilişkin genel bilgilendirme sunar.
         </p>
       </section>
 
       <section class="policy-section" id="veriler">
         <h3>2. İşlenen Kişisel Veriler</h3>
-        <p>WBN Türkiye ile kurduğunuz ilişkiye göre aşağıdaki kişisel veri kategorileri işlenebilir:</p>
+        <p>WBUZZ NETWORK ile kurduğunuz ilişkiye göre aşağıdaki kişisel veri kategorileri işlenebilir:</p>
         <ul>
           <li>Kimlik ve iletişim bilgileri: ad, soyad, telefon numarası ve e-posta adresi.</li>
           <li>Profesyonel bilgiler: çalışılan kurum, ünvan, sektör, uzmanlık ve ilgi alanları.</li>
@@ -77,7 +77,7 @@ layout_start([
         <p>Kişisel verileriniz, işleme faaliyetinin niteliğine göre aşağıdaki amaçlarla kullanılabilir:</p>
         <ul>
           <li>Üyelik başvurularını ve mevcut üye bilgilerinin güncellenmesini yürütmek.</li>
-          <li>WBN Türkiye topluluk veri tabanını güncel ve doğru tutmak.</li>
+          <li>WBUZZ NETWORK topluluk veri tabanını güncel ve doğru tutmak.</li>
           <li>Etkinlik, eğitim, networking, mentorluk ve çalışma gruplarına ilişkin iletişimi yürütmek.</li>
           <li>Topluluk üyeleri arasındaki profesyonel iş birliği ve etkileşim süreçlerini desteklemek.</li>
           <li>İlgi ve uzmanlık alanlarına göre uygun içerik, etkinlik ve topluluk iletişimleri oluşturmak.</li>
@@ -124,7 +124,7 @@ layout_start([
       <section class="policy-section" id="guvenlik">
         <h3>8. Kişisel Verilerin Güvenliği</h3>
         <p>
-          WBN Türkiye, kişisel verilerin hukuka aykırı işlenmesini ve erişimini önlemek, verilerin güvenli biçimde saklanmasını sağlamak amacıyla uygun teknik ve idari tedbirler uygular. Erişim yetkilerinin sınırlandırılması, güvenli saklama, yetkili erişim, sistem güvenliği ve kayıt yönetimi bu yaklaşımın temel unsurları arasındadır.
+          WBUZZ NETWORK, kişisel verilerin hukuka aykırı işlenmesini ve erişimini önlemek, verilerin güvenli biçimde saklanmasını sağlamak amacıyla uygun teknik ve idari tedbirler uygular. Erişim yetkilerinin sınırlandırılması, güvenli saklama, yetkili erişim, sistem güvenliği ve kayıt yönetimi bu yaklaşımın temel unsurları arasındadır.
         </p>
       </section>
 
@@ -147,19 +147,19 @@ layout_start([
       <section class="policy-section" id="iletisim">
         <h3>10. Başvuru ve İletişim</h3>
         <p>
-          KVKK kapsamındaki taleplerinizi, kimliğinizi ve talebinizin kapsamını açık biçimde belirterek WBN Türkiye’ye iletebilirsiniz. Başvurular, mevzuatta öngörülen usul ve süreler çerçevesinde değerlendirilir.
+          KVKK kapsamındaki taleplerinizi, kimliğinizi ve talebinizin kapsamını açık biçimde belirterek WBUZZ NETWORK’e iletebilirsiniz. Başvurular, mevzuatta öngörülen usul ve süreler çerçevesinde değerlendirilir.
         </p>
 
         <div class="contact-box">
           <div>
-            <strong>WBN Türkiye İletişim</strong>
+            <strong>WBUZZ NETWORK İletişim</strong>
             <span>wbuzznetwork@gmail.com</span>
           </div>
-          <a class="contact-button" href="mailto:wbuzznetwork@gmail.com?subject=KVKK%20Başvurusu%20-%20WBN%20Türkiye">KVKK Başvurusu Yap</a>
+          <a class="contact-button" href="mailto:wbuzznetwork@gmail.com?subject=KVKK%20Başvurusu%20-%20WBUZZ%20NETWORK">KVKK Başvurusu Yap</a>
         </div>
 
         <div class="info-box">
-          Bu sayfa, WBN Türkiye’nin üyelik, iletişim ve topluluk süreçlerinde paylaşılan kişisel verilerin hangi amaçlarla işlendiği ve nasıl korunduğu hakkında bilgilendirme sunar.
+          Bu sayfa, WBUZZ NETWORK’ün üyelik, iletişim ve topluluk süreçlerinde paylaşılan kişisel verilerin hangi amaçlarla işlendiği ve nasıl korunduğu hakkında bilgilendirme sunar.
         </div>
       </section>
     </article>

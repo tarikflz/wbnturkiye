@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /yonetim/
 
-Sitemap: https://wbnturkiye.com/sitemap.xml
+Sitemap: https://wbuzznetwork.com/sitemap.xml

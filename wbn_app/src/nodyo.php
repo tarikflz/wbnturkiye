@@ -106,7 +106,7 @@ function nodyo_send_login_link(int $memberId, string $email, string $name): bool
         ->execute([$memberId, hash('sha256', $token), NODYO_TOKEN_TTL]);
 
     $link = url('/danismanlik-giris?token=' . $token);
-    return send_mail([$email], 'WBN Türkiye | Giriş Bağlantınız', mail_layout(
+    return send_mail([$email], 'WBUZZ NETWORK | Giriş Bağlantınız', mail_layout(
         '<p>Merhaba ' . e($name) . ',</p>'
         . '<p>Uzman danışmanlığı hizmetine erişmek için aşağıdaki bağlantıyı kullanın. Bağlantı tek kullanımlıktır ve 30 dakika geçerlidir.</p>'
         . '<p style="margin:24px 0"><a href="' . e($link) . '" style="background:#3A1044;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Giriş Yap</a></p>'
@@ -163,16 +163,16 @@ function handle_nodyo_signup(array $input): array
     if (!$allowed) {
         $current = $member['access_status'] ?? 'pending';
         if ($notify && $current !== 'rejected') {
-            send_mail(config('notify.default'), 'WBN Türkiye | Yeni Nodyo Erişim Başvurusu',
+            send_mail(config('notify.default'), 'WBUZZ NETWORK | Yeni Nodyo Erişim Başvurusu',
                 mail_table('Yeni Nodyo Erişim Başvurusu (listede yok)', ['Ad Soyad' => $d['full_name'], 'E-posta' => $email]));
         }
         return ['ok' => true, 'pending' => true, 'title' => 'Başvurunuz alındı',
-            'message' => 'Bu e-posta adresi WBN üye listemizde bulunamadı. Başvurunuzu ekibimize ilettik; üyeliğiniz doğrulandığında giriş bağlantısı bu e-posta adresine gönderilecektir.'];
+            'message' => 'Bu e-posta adresi WBUZZ NETWORK üye listemizde bulunamadı. Başvurunuzu ekibimize ilettik; üyeliğiniz doğrulandığında giriş bağlantısı bu e-posta adresine gönderilecektir.'];
     }
 
     nodyo_send_login_link($id, $email, $name);
     if ($notify && !$member) {
-        send_mail(config('notify.default'), 'WBN Türkiye | Yeni Nodyo Kaydı',
+        send_mail(config('notify.default'), 'WBUZZ NETWORK | Yeni Nodyo Kaydı',
             mail_table('Yeni Nodyo Kaydı', ['Ad Soyad' => $d['full_name'], 'E-posta' => $email]));
     }
 

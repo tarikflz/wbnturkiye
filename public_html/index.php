@@ -3,8 +3,8 @@ require __DIR__ . '/_app.php';
 
 layout_start([
     'footer_cta' => false, // sayfada zaten katılım çağrısı/form var
-    'title' => 'WBN Türkiye | Güçlü Kadınlar, Güçlü Gelecek',
-    'description' => 'WBN Türkiye; kadın liderleri ortak değerler, mentorluk, ilham ve etki etrafında buluşturan seçkin bir topluluktur.',
+    'title' => 'WBUZZ NETWORK | Güçlü Kadınlar, Güçlü Gelecek',
+    'description' => 'WBUZZ NETWORK; kadın liderleri ortak değerler, mentorluk, ilham ve etki etrafında buluşturan seçkin bir topluluktur.',
     'css' => ['pages/index'],
     'js' => ['forms'],
     'active' => 'home',
@@ -12,7 +12,7 @@ layout_start([
     'schema' => [
         '@context' => 'https://schema.org',
         '@type' => 'Organization',
-        'name' => 'WBN Türkiye',
+        'name' => 'WBUZZ NETWORK',
         'url' => url('/'),
         'logo' => url('/assets/img/wbn-logo.png'),
         'description' => 'Türkiye\'nin finans ve teknoloji başta olmak üzere tüm sektörlerden kadın liderleri buluşturan etkileşim platformu.',
@@ -27,7 +27,7 @@ layout_start([
   <section class="hero" id="anasayfa">
     <div class="container">
       <div class="hero-content">
-        <div class="eyebrow">WBN Türkiye</div>
+        <div class="eyebrow">WBUZZ NETWORK</div>
 
         <h1>
           <span>Güçlü Kadınlar.</span>
@@ -53,7 +53,7 @@ layout_start([
     </div>
   </section>
 
-  <section class="keyword-marquee" aria-label="WBN Türkiye odak alanları">
+  <section class="keyword-marquee" aria-label="WBUZZ NETWORK odak alanları">
     <div class="keyword-marquee__track">
       <div class="keyword-marquee__group">
         <span>Finans</span><i>•</i>
@@ -154,10 +154,10 @@ layout_start([
         <p class="section-kicker">Topluluğa Katılın</p>
         <p class="contact-lead">
           Güçlü bağlar kurmak, deneyimlerinizi paylaşmak ve geleceğin kadın liderlerine
-          birlikte değer katmak için sizi de WBN Türkiye topluluğuna bekliyoruz.
+          birlikte değer katmak için sizi de WBUZZ NETWORK topluluğuna bekliyoruz.
         </p>
 
-        <img class="contact-logo" src="/assets/img/wbn-logo.png" alt="WBN Türkiye logosu" />
+        <img class="contact-logo" src="/assets/img/wbn-logo.png" alt="WBUZZ NETWORK logosu" />
       </div>
 
       <div class="contact-card">

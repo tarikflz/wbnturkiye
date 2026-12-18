@@ -77,14 +77,14 @@ function mail_table(string $title, array $rows): string
     return $html . '</table></div>';
 }
 
-/** Başvuru sahibine giden e-postalar için WBN çerçevesi. */
+/** Başvuru sahibine giden e-postalar için WBUZZ NETWORK çerçevesi. */
 function mail_layout(string $innerHtml): string
 {
     return '<div style="background:#FFF9FF;padding:24px 0;font-family:Arial,sans-serif;color:#24172A">'
         . '<div style="max-width:620px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #F1DAFD">'
         . '<div style="background:#24052C;padding:22px;text-align:center">'
-        . '<img src="' . e(url('/assets/img/wbn-logo.png')) . '" alt="WBN Türkiye" width="120" style="display:inline-block"></div>'
+        . '<img src="' . e(url('/assets/img/wbn-logo.png')) . '" alt="WBUZZ NETWORK" width="120" style="display:inline-block"></div>'
         . '<div style="padding:28px 30px;font-size:15px;line-height:1.6">' . $innerHtml . '</div>'
-        . '<div style="padding:16px;text-align:center;font-size:12px;color:#6F5D76;background:#FFF9FF">WBN Türkiye · '
+        . '<div style="padding:16px;text-align:center;font-size:12px;color:#6F5D76;background:#FFF9FF">WBUZZ NETWORK · '
         . e(url('/')) . '</div></div></div>';
 }

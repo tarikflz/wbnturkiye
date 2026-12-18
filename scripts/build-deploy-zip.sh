@@ -3,12 +3,12 @@
 #
 #     cd ~ && unzip -o wbn-deploy-*.zip
 #
-# Zip içinde iki klasör vardır: wbnturkiye.com/ (web kökü) ve wbn_app/ (uygulama).
+# Zip içinde iki hedef vardır: public_html/wbuzznetwork.com/ (web kökü) ve wbn_app/ (uygulama, ana dizinde).
 # Sunucudaki config.php ve storage/ (dekontlar, log'lar) zip'e HİÇ girmez; bu yüzden `unzip -o` onları ezemez.
-# Değişkenler: WEB_DIR (varsayılan wbnturkiye.com), APP_DIR (varsayılan wbn_app).
+# Değişkenler: WEB_DIR (varsayılan public_html/wbuzznetwork.com), APP_DIR (varsayılan wbn_app).
 set -euo pipefail
 
-WEB_DIR="${WEB_DIR:-wbnturkiye.com}"
+WEB_DIR="${WEB_DIR:-public_html/wbuzznetwork.com}"
 APP_DIR="${APP_DIR:-wbn_app}"
 
 cd "$(dirname "$0")/.."

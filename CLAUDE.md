@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Website for **WBN Türkiye** (a women's leadership network) in pure PHP 8.1+ and MySQL, deployed to shared cPanel hosting. There is no framework and no build step; PHPMailer is the only dependency and is committed in `wbn_app/vendor/`. All site copy, UI text and code comments are in **Turkish**; keep new copy and comments in Turkish. `README.md` has the deployment steps.
+Website for **WBUZZ NETWORK** (`wbuzznetwork.com`, formerly WBN Türkiye; a women's leadership network) in pure PHP 8.1+ and MySQL, deployed to shared cPanel hosting. There is no framework and no build step; PHPMailer is the only dependency and is committed in `wbn_app/vendor/`. All site copy, UI text and code comments are in **Turkish**; keep new copy and comments in Turkish. `README.md` has the deployment steps.
 
 `original/` holds the customer's original standalone HTML files, kept for reference only. Never edit or deploy them. `wbn-not.md` contains the customer's requirements.
 

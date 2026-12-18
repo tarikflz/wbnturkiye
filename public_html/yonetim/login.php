@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>WBN Türkiye | Yönetim Paneli Girişi</title>
+  <title>WBUZZ NETWORK | Yönetim Paneli Girişi</title>
   <link rel="icon" type="image/png" sizes="48x48" href="<?= e(asset('img/favicon-48.png')) ?>">
   <link rel="apple-touch-icon" href="<?= e(asset('img/favicon.png')) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
   <main class="login-card">
-    <img class="login-logo" src="<?= e(asset('img/wbn-logo.png')) ?>" alt="WBN Türkiye">
+    <img class="login-logo" src="<?= e(asset('img/wbn-logo.png')) ?>" alt="WBUZZ NETWORK">
     <h1>Yönetim Paneli</h1>
     <p>Devam etmek için giriş yapın.</p>
 

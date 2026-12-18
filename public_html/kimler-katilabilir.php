@@ -2,8 +2,8 @@
 require __DIR__ . '/_app.php';
 
 layout_start([
-    'title' => 'WBN Türkiye | Kimler Katılabilir?',
-    'description' => 'WBN Türkiye topluluğuna kimlerin katılabileceğini, üyelik profilini ve neden WBN Türkiye’ye katılmanız gerektiğini keşfedin.',
+    'title' => 'WBUZZ NETWORK | Kimler Katılabilir?',
+    'description' => 'WBUZZ NETWORK topluluğuna kimlerin katılabileceğini, üyelik profilini ve neden WBUZZ NETWORK’e katılmanız gerektiğini keşfedin.',
     'css' => ['pages/content'],
     'active' => 'kimler-katilabilir',
 ]);
@@ -12,10 +12,10 @@ layout_start([
   <section class="about-hero">
     <div class="container">
       <div class="hero-copy">
-        <div class="eyebrow">WBN Türkiye</div>
+        <div class="eyebrow">WBUZZ NETWORK</div>
         <h1>Kimler<span>Katılabilir?</span></h1>
         <p class="hero-lead">
-          WBN Türkiye; farklı sektörlerde deneyim, uzmanlık ve liderlik sorumluluğu taşıyan,
+          WBUZZ NETWORK; farklı sektörlerde deneyim, uzmanlık ve liderlik sorumluluğu taşıyan,
           profesyonel birikimini paylaşmaya ve güçlü bir kadın liderlik ekosistemine katkı sunmaya
           açık kadınları bir araya getirir.
         </p>
@@ -31,7 +31,7 @@ layout_start([
       </div>
       <div class="about-copy">
         <p>
-          WBN Türkiye; yalnızca unvana dayalı bir üyelik yaklaşımı yerine, deneyim, etki alanı,
+          WBUZZ NETWORK; yalnızca unvana dayalı bir üyelik yaklaşımı yerine, deneyim, etki alanı,
           paylaşım kültürü ve topluluğa sağlayacağı katkı üzerinden şekillenen seçkin bir yapı sunar.
         </p>
         <p>
@@ -49,7 +49,7 @@ layout_start([
         <p class="section-kicker">Kimler İçin?</p>
         <h2 class="section-title">Farklı deneyimler. Güçlü bir topluluk.</h2>
         <p>
-          WBN Türkiye, farklı kariyer yollarından gelen kadın profesyonelleri ortak değerler
+          WBUZZ NETWORK, farklı kariyer yollarından gelen kadın profesyonelleri ortak değerler
           ve nitelikli etkileşim etrafında buluşturur.
         </p>
       </div>
@@ -118,7 +118,7 @@ layout_start([
         <p class="section-kicker">Neden Katılmalısınız?</p>
         <h2 class="section-title">Bağlantılarınızı anlamlı bir ekosisteme dönüştürün.</h2>
         <p class="why-intro">
-          WBN Türkiye, profesyonel çevrenizi genişletmenin ötesinde; güvene dayalı ilişkiler,
+          WBUZZ NETWORK, profesyonel çevrenizi genişletmenin ötesinde; güvene dayalı ilişkiler,
           yeni iş birlikleri, deneyim paylaşımı ve sosyal etki için sürekli bir etkileşim alanı sunar.
           Topluluğa katılarak hem kendi liderlik yolculuğunuzu besleyebilir hem de diğer kadınların
           gelişimine katkı sağlayabilirsiniz.
@@ -245,7 +245,7 @@ layout_start([
         <p class="section-kicker">Sektör Çeşitliliği</p>
         <h2 class="section-title">Tek bir sektöre bağlı olmayan güçlü bir ağ.</h2>
         <p>
-          WBN Türkiye'nin gücü, farklı sektörlerden gelen deneyimlerin aynı toplulukta
+          WBUZZ NETWORK'ün gücü, farklı sektörlerden gelen deneyimlerin aynı toplulukta
           buluşmasından kaynaklanır.
         </p>
       </div>

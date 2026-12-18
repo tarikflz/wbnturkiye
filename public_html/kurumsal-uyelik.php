@@ -3,8 +3,8 @@ require __DIR__ . '/_app.php';
 
 layout_start([
     'footer_cta' => false, // sayfada zaten katılım çağrısı/form var
-    'title' => 'WBN Türkiye | Kurumsal Üyelik Başvuru Formu',
-    'description' => 'WBN Türkiye kurumsal üyelik başvuru formu: kurumunuzun kadın liderlerle birlikte topluluğumuzun bir parçası olması için başvurun.',
+    'title' => 'WBUZZ NETWORK | Kurumsal Üyelik Başvuru Formu',
+    'description' => 'WBUZZ NETWORK kurumsal üyelik başvuru formu: kurumunuzun kadın liderlerle birlikte topluluğumuzun bir parçası olması için başvurun.',
     'css' => ['pages/kurumsal-uyelik'],
     'js' => ['forms'],
     'active' => 'kurumsal-uyelik',
@@ -13,17 +13,17 @@ layout_start([
 <section class="page-hero">
   <div class="container hero-grid">
     <div>
-      <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBN Türkiye logosu" width="188" height="94">
-      <div class="eyebrow">WBN Türkiye</div>
+      <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBUZZ NETWORK logosu" width="188" height="94">
+      <div class="eyebrow">WBUZZ NETWORK</div>
       <h1>Kurumsal Üyelik Başvuru Formu</h1>
       <p class="hero-copy">
-        WBN Türkiye kurumsal üyelik başvurunuzu iletmek için şirket ve başvuru sahibi bilgilerinizi paylaşabilirsiniz.
+        WBUZZ NETWORK kurumsal üyelik başvurunuzu iletmek için şirket ve başvuru sahibi bilgilerinizi paylaşabilirsiniz.
       </p>
     </div>
 
     <aside class="hero-note">
       <strong>Kurumsal başvurunuzu tamamlayın</strong>
-      <p>Zorunlu alanları eksiksiz doldurun. Başvurunuz WBN Türkiye ekibine e-posta olarak iletilir.</p>
+      <p>Zorunlu alanları eksiksiz doldurun. Başvurunuz WBUZZ NETWORK ekibine e-posta olarak iletilir.</p>
       <ol class="hero-steps">
         <li>Formu eksiksiz doldurun</li>
         <li>Ekibimiz başvurunuzu değerlendirir</li>
@@ -103,14 +103,14 @@ layout_start([
 
           <div class="submit-area">
             <button class="submit-button" id="submitButton" type="submit">Başvuruyu Gönder</button>
-            <p class="form-note">Gönderdiğiniz başvuru bilgileri WBN Türkiye ekibine iletilir.</p>
+            <p class="form-note">Gönderdiğiniz başvuru bilgileri WBUZZ NETWORK ekibine iletilir.</p>
           </div>
         </form>
       </div>
 
-      <div class="form-thanks" id="successMessage" style="display:none">WBN Türkiye Kurumsal Üyelik Başvuru Formu başvurunuz alınmıştır. Teşekkür ederiz.
+      <div class="form-thanks" id="successMessage" style="display:none">WBUZZ NETWORK Kurumsal Üyelik Başvuru Formu başvurunuz alınmıştır. Teşekkür ederiz.
 Sevgilerimizle,
-WBN Türkiye</div>
+WBUZZ NETWORK</div>
     </section>
   </div>
 </main>

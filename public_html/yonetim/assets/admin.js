@@ -28,7 +28,7 @@
   POST /api/corporate-applications/:id/approve
     -> Kurumsal başvuruyu approved yapar.
     -> Başvuru sahibine onay e-postası gönderir.
-    -> E-postada TEV “WBN Türkiye Geleceğin Arıları” burs fonu için Bağış Yap bağlantısı bulunur.
+    -> E-postada TEV “WBUZZ NETWORK Geleceğin Arıları” burs fonu için Bağış Yap bağlantısı bulunur.
     -> Bağış sonrasında dekont yükleme formu bağlantısı gösterilir (şimdilik ....).
     -> email_status = "sent" veya "error" olarak günceller.
 
@@ -296,7 +296,7 @@ function exportApplicationsToExcel(){
       "Mail Durumu": a.email_status === "sent" ? "Gönderildi" : (a.email_status === "error" ? "Gönderim Hatası" : "Gönderilmedi")
     }));
 
-  downloadExcel(data, "WBN_Turkiye_Yeni_Uye_Basvurulari.xlsx", "Yeni Üye Başvuruları");
+  downloadExcel(data, "WBUZZ_NETWORK_Yeni_Uye_Basvurulari.xlsx", "Yeni Üye Başvuruları");
 }
 
 function exportUpdatesToExcel(){
@@ -317,14 +317,14 @@ function exportUpdatesToExcel(){
       "Uzmanlık / İlgi Alanları": safeJoin(a.expertise),
       "Diğer Uzmanlık / İlgi Alanı": a.other_expertise || "",
       "LinkedIn": a.linkedin,
-      "WBN Etkinliklerine Daha Önce Katılım": a.attended_events,
+      "WBUZZ NETWORK Etkinliklerine Daha Önce Katılım": a.attended_events,
       "Aktif Yer Almak İstediği Alanlar": safeJoin(a.active_areas),
       "Diğer Aktif Alan": a.other_active_area || "",
       "Veri Tabanını Güncel Tutma Onayı": a.database_update_consent,
       "Ek Bilgi": a.extra_info || ""
     }));
 
-  downloadExcel(data, "WBN_Turkiye_Uye_Bilgi_Guncellemeleri.xlsx", "Üye Bilgi Güncellemeleri");
+  downloadExcel(data, "WBUZZ_NETWORK_Uye_Bilgi_Guncellemeleri.xlsx", "Üye Bilgi Güncellemeleri");
 }
 
 function downloadExcel(data, fileName, sheetName){
@@ -377,7 +377,7 @@ function exportReceiptsToExcel(){
     "Üyelik Tipi": r.membership_type || "-",
     "Dosya Adı": r.receipt_name
   }));
-  downloadExcel(data, "WBN_Turkiye_Dekontlar.xlsx", "Dekontlar");
+  downloadExcel(data, "WBUZZ_NETWORK_Dekontlar.xlsx", "Dekontlar");
 }
 
 function exportReceiptsToCsv(){
@@ -411,7 +411,7 @@ function exportReceiptsToCsv(){
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "WBN_Turkiye_Dekontlar.csv";
+  a.download = "WBUZZ_NETWORK_Dekontlar.csv";
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -513,7 +513,7 @@ function exportCorporateToExcel(){
     "Karar Tarihi": a.decided_at ? formatDate(a.decided_at) : "",
     "Mail Durumu": a.email_status === "sent" ? "Gönderildi" : (a.email_status === "error" ? "Gönderim Hatası" : "Gönderilmedi")
   }));
-  downloadExcel(data, "WBN_Turkiye_Kurumsal_Uye_Basvurulari.xlsx", "Kurumsal Başvurular");
+  downloadExcel(data, "WBUZZ_NETWORK_Kurumsal_Uye_Basvurulari.xlsx", "Kurumsal Başvurular");
 }
 
 function renderCorporateRows(){
@@ -786,9 +786,9 @@ function openUpdateDetail(id){
     </div>
 
     <div class="data-section">
-      <h4>WBN Katılım Bilgileri</h4>
+      <h4>WBUZZ NETWORK Katılım Bilgileri</h4>
       <div class="data-grid">
-        <div class="data-item"><span>WBN Etkinliklerine Daha Önce Katılım</span><strong>${esc(a.attended_events || "-")}</strong></div>
+        <div class="data-item"><span>WBUZZ NETWORK Etkinliklerine Daha Önce Katılım</span><strong>${esc(a.attended_events || "-")}</strong></div>
         <div class="data-item"><span>Veri Tabanını Güncel Tutma Onayı</span><strong>${esc(a.database_update_consent || "-")}</strong></div>
         <div class="data-item full"><span>Aktif Yer Almak İstediği Alanlar</span>${tags(a.active_areas)}${a.other_active_area ? `<p style="margin-top:8px">${esc(a.other_active_area)}</p>` : ""}</div>
         <div class="data-item full"><span>Ek Bilgi</span><p>${esc(a.extra_info || "-")}</p></div>
@@ -844,10 +844,10 @@ function openDetail(id){
     </div>
 
     <div class="data-section">
-      <h4>WBN Katılım Bilgileri</h4>
+      <h4>WBUZZ NETWORK Katılım Bilgileri</h4>
       <div class="data-grid">
         <div class="data-item full"><span>Aktif Yer Almak İstediği Alanlar</span>${tags(a.active_areas)}${a.other_active_area ? `<p style="margin-top:8px">${esc(a.other_active_area)}</p>` : ""}</div>
-        <div class="data-item full"><span>WBN Veri Tabanını Güncel Tutma Onayı</span><strong>${esc(a.database_update_consent || "-")}</strong></div>
+        <div class="data-item full"><span>WBUZZ NETWORK Veri Tabanını Güncel Tutma Onayı</span><strong>${esc(a.database_update_consent || "-")}</strong></div>
         <div class="data-item full"><span>Ek Bilgi</span><p>${esc(a.extra_info || "-")}</p></div>
       </div>
     </div>

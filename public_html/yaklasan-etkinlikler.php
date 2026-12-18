@@ -5,8 +5,8 @@ require __DIR__ . '/_app.php';
 $events = public_events();
 
 layout_start([
-  'title' => 'WBN Türkiye | Yaklaşan Etkinlikler',
-  'description' => 'WBN Türkiye yaklaşan etkinlikler: NEXT ME kariyer dönüşüm programı ve WBN CONNECT | FUTURE IN ACTION.',
+  'title' => 'WBUZZ NETWORK | Yaklaşan Etkinlikler',
+  'description' => 'WBUZZ NETWORK yaklaşan etkinlikler: NEXT ME kariyer dönüşüm programı ve WBUZZ NETWORK CONNECT | FUTURE IN ACTION.',
   'css' => ['pages/etkinlik'],
   'active' => 'yaklasan-etkinlikler',
 ]);

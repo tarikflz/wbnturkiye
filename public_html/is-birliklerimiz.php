@@ -2,8 +2,8 @@
 require __DIR__ . '/_app.php';
 
 layout_start([
-    'title' => 'WBN Türkiye | İş Birliklerimiz',
-    'description' => 'WBN Türkiye’nin iş birliği yaptığı kurum ve firmalar; kadın liderliğine değer katan çözüm ortaklarımız.',
+    'title' => 'WBUZZ NETWORK | İş Birliklerimiz',
+    'description' => 'WBUZZ NETWORK’ün iş birliği yaptığı kurum ve firmalar; kadın liderliğine değer katan çözüm ortaklarımız.',
     'css' => ['pages/content'],
     'active' => 'is-birlikleri',
 ]);
@@ -12,10 +12,10 @@ layout_start([
   <section class="about-hero">
     <div class="container">
       <div class="hero-copy">
-        <div class="eyebrow">WBN Türkiye</div>
+        <div class="eyebrow">WBUZZ NETWORK</div>
         <h1>İş<span>Birliklerimiz</span></h1>
         <p class="hero-lead">
-          WBN Türkiye topluluğunu güçlendiren, kadın liderliğine değer katan iş birliklerimiz.
+          WBUZZ NETWORK topluluğunu güçlendiren, kadın liderliğine değer katan iş birliklerimiz.
         </p>
       </div>
     </div>

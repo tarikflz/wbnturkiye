@@ -3,8 +3,8 @@ require __DIR__ . '/_app.php';
 
 layout_start([
     'footer_cta' => false, // sayfada zaten katılım çağrısı/form var
-    'title' => 'WBN Türkiye | Dekont Gönderme Formu',
-    'description' => 'WBN Türkiye Bağış Dekontu Gönderme Formu',
+    'title' => 'WBUZZ NETWORK | Dekont Gönderme Formu',
+    'description' => 'WBUZZ NETWORK Bağış Dekontu Gönderme Formu',
     'css' => ['pages/dekont-gonder'],
     'js' => ['forms', 'pages/dekont-gonder'],
     'noindex' => true,
@@ -12,12 +12,12 @@ layout_start([
 ?>
 <main id="main" tabindex="-1" class="page">
   <section class="visual">
-    <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBN Türkiye logosu" width="188" height="94">
+    <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBUZZ NETWORK logosu" width="188" height="94">
 
     <div class="hero-copy">
-      <div class="eyebrow">WBN Türkiye</div>
+      <div class="eyebrow">WBUZZ NETWORK</div>
       <h1>Dekont Gönderme Formu</h1>
-      <p>Üyelik bağışınıza ait dekontu bu form üzerinden güvenli ve hızlı biçimde WBN Türkiye ekibine iletebilirsiniz.</p>
+      <p>Üyelik bağışınıza ait dekontu bu form üzerinden güvenli ve hızlı biçimde WBUZZ NETWORK ekibine iletebilirsiniz.</p>
     </div>
 
   </section>

@@ -5,8 +5,8 @@ require __DIR__ . '/_app.php';
 $events = past_events();
 
 layout_start([
-  'title' => 'WBN Türkiye | Geçmiş Etkinlikler',
-  'description' => 'WBN Türkiye tarafından gerçekleştirilen geçmiş etkinlikler.',
+  'title' => 'WBUZZ NETWORK | Geçmiş Etkinlikler',
+  'description' => 'WBUZZ NETWORK tarafından gerçekleştirilen geçmiş etkinlikler.',
   'css' => ['pages/etkinlik'],
   'active' => 'gecmis-etkinlikler',
 ]);

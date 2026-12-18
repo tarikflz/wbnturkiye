@@ -14,7 +14,7 @@ $ogImage = url('/assets/img/og-wbn.jpg');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= e($page['title'] ?? 'WBN Türkiye') ?></title>
+  <title><?= e($page['title'] ?? 'WBUZZ NETWORK') ?></title>
 <?php if (!empty($page['description'])): ?>
   <meta name="description" content="<?= e($page['description']) ?>">
 <?php endif; ?>
@@ -23,9 +23,9 @@ $ogImage = url('/assets/img/og-wbn.jpg');
 <?php else: ?>
   <link rel="canonical" href="<?= e($canonical) ?>">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="WBN Türkiye">
+  <meta property="og:site_name" content="WBUZZ NETWORK">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="<?= e($page['title'] ?? 'WBN Türkiye') ?>">
+  <meta property="og:title" content="<?= e($page['title'] ?? 'WBUZZ NETWORK') ?>">
 <?php if (!empty($page['description'])): ?>
   <meta property="og:description" content="<?= e($page['description']) ?>">
 <?php endif; ?>
@@ -34,7 +34,7 @@ $ogImage = url('/assets/img/og-wbn.jpg');
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="<?= e($page['title'] ?? 'WBN Türkiye') ?>">
+  <meta name="twitter:title" content="<?= e($page['title'] ?? 'WBUZZ NETWORK') ?>">
 <?php if (!empty($page['description'])): ?>
   <meta name="twitter:description" content="<?= e($page['description']) ?>">
 <?php endif; ?>

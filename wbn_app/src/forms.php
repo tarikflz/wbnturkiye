@@ -13,7 +13,7 @@ const EXPERTISE_OPTIONS = [
 ];
 const ACTIVE_AREA_OPTIONS = [
     'Etkinlik / Networking', 'Eğitim', 'Konuşmacılık', 'Mentorluk', 'Uzmanlık paylaşımı',
-    'İş birliği / İş geliştirme', 'Sosyal etki projeleri', 'WBN çalışma grupları',
+    'İş birliği / İş geliştirme', 'Sosyal etki projeleri', 'WBUZZ NETWORK çalışma grupları',
 ];
 const MEMBERSHIP_STATUS_OPTIONS = ['Yeni Üye', 'Mevcut Üyelik Yenileme'];
 const MEMBERSHIP_TYPE_OPTIONS = ['Kurumsal', 'Bireysel'];
@@ -105,7 +105,7 @@ function member_mail_rows(array $d): array
 /** Başvuru sonrası ekranda görünen sade teşekkür metni (satır sonları ekranda korunur). */
 function thanks_message(string $formName): string
 {
-    return "WBN Türkiye $formName başvurunuz alınmıştır. Teşekkür ederiz.\nSevgilerimizle,\nWBN Türkiye";
+    return "WBUZZ NETWORK $formName başvurunuz alınmıştır. Teşekkür ederiz.\nSevgilerimizle,\nWBUZZ NETWORK";
 }
 
 /** Yeni üye başvurusu yapana giden otomatik e-posta. */
@@ -113,22 +113,22 @@ function send_application_auto_reply(string $to, string $fullName): void
 {
     $html = mail_layout(
         '<p>Merhaba ' . e($fullName) . ',</p>'
-        . '<p>WBN Türkiye\'ye gösterdiğiniz ilgi ve üyelik başvurunuz için teşekkür ederiz.</p>'
+        . '<p>WBUZZ NETWORK\'e gösterdiğiniz ilgi ve üyelik başvurunuz için teşekkür ederiz.</p>'
         . '<p>Başvurunuz tarafımıza ulaşmıştır. Değerlendirme sürecinin ardından sizinle iletişime geçeceğiz.</p>'
         . '<p>İlginiz için teşekkür eder, güzel bir birlikteliğin başlangıcı olmasını dileriz.</p>'
-        . '<p>Sevgilerimizle,<br>WBN Türkiye</p>'
+        . '<p>Sevgilerimizle,<br>WBUZZ NETWORK</p>'
     );
-    send_mail([$to], 'WBN Türkiye | Yeni Üye Başvuru Formu', $html);
+    send_mail([$to], 'WBUZZ NETWORK | Yeni Üye Başvuru Formu', $html);
 }
 
 function send_auto_reply(string $to, string $fullName, string $formName): void
 {
     $html = mail_layout(
         '<p>Merhaba ' . e($fullName) . ',</p>'
-        . '<p>WBN Türkiye ' . e($formName) . ' başvurunuz alınmıştır. Teşekkür ederiz.</p>'
-        . '<p>Sevgilerimizle,<br>WBN Türkiye</p>'
+        . '<p>WBUZZ NETWORK ' . e($formName) . ' başvurunuz alınmıştır. Teşekkür ederiz.</p>'
+        . '<p>Sevgilerimizle,<br>WBUZZ NETWORK</p>'
     );
-    send_mail([$to], 'WBN Türkiye | ' . $formName, $html);
+    send_mail([$to], 'WBUZZ NETWORK | ' . $formName, $html);
 }
 
 function handle_application(array $input): array
@@ -140,7 +140,7 @@ function handle_application(array $input): array
 
     $rows = ['Başvuru No' => $ref] + member_mail_rows($d);
     $rows = array_slice($rows, 0, 4, true) + ['Referans' => $d['reference']] + array_slice($rows, 4, null, true);
-    send_mail(config('notify.default'), 'WBN Türkiye | Yeni Üye Başvuru Formu', mail_table('Yeni Üye Başvurusu', $rows), $d['email']);
+    send_mail(config('notify.default'), 'WBUZZ NETWORK | Yeni Üye Başvuru Formu', mail_table('Yeni Üye Başvurusu', $rows), $d['email']);
     send_application_auto_reply($d['email'], $d['full_name']);
 
     return ['ok' => true, 'message' => thanks_message('Yeni Üye Başvuru Formu'), 'ref' => $ref];
@@ -153,8 +153,8 @@ function handle_member_update(array $input): array
 
     [, $ref] = db_insert('member_updates', member_row($d) + ['attended_events' => $d['attended_events']], 'WBN-UPD');
 
-    $rows = ['Kayıt No' => $ref] + member_mail_rows($d) + ['WBN Etkinlik Katılımı' => $d['attended_events']];
-    send_mail(config('notify.default'), 'WBN Türkiye | Üye Bilgi Güncelleme Formu', mail_table('Üye Bilgi Güncellemesi', $rows), $d['email']);
+    $rows = ['Kayıt No' => $ref] + member_mail_rows($d) + ['WBUZZ NETWORK Etkinlik Katılımı' => $d['attended_events']];
+    send_mail(config('notify.default'), 'WBUZZ NETWORK | Üye Bilgi Güncelleme Formu', mail_table('Üye Bilgi Güncellemesi', $rows), $d['email']);
     send_auto_reply($d['email'], $d['full_name'], 'Üye Bilgi Güncelleme Formu');
 
     return ['ok' => true, 'message' => thanks_message('Üye Bilgi Güncelleme Formu'), 'ref' => $ref];
@@ -175,7 +175,7 @@ function handle_corporate_application(array $input): array
 
     [, $ref] = db_insert('corporate_applications', $d + ['ip' => client_ip()], 'WBN-CORP');
 
-    send_mail(config('notify.default'), 'WBN Türkiye | Kurumsal Üyelik Başvurusu', mail_table('Kurumsal Üyelik Başvurusu', [
+    send_mail(config('notify.default'), 'WBUZZ NETWORK | Kurumsal Üyelik Başvurusu', mail_table('Kurumsal Üyelik Başvurusu', [
         'Başvuru No' => $ref,
         'Firma Ticari Ünvanı' => $d['company_title'],
         'Ticaret Odası Sicil Numarası' => $d['registry_no'],
@@ -211,7 +211,7 @@ function handle_receipt(array $input, ?array $file): array
 
     send_mail(
         config('notify.receipts'),
-        'WBN Türkiye | Bağış Dekontu Gönderimi',
+        'WBUZZ NETWORK | Bağış Dekontu Gönderimi',
         mail_table('Bağış Dekontu', [
             'Dekont No' => $ref,
             'Gönderim Tarihi' => date('d.m.Y H:i'),
@@ -246,7 +246,7 @@ function handle_contact(array $input): array
     );
     $stmt->execute([$d['full_name'], $d['email'], $d['phone'], $d['company'], $d['title'], $d['message'], client_ip()]);
 
-    send_mail(config('notify.default'), 'WBN Türkiye Web Sitesi İletişim Formu', mail_table('İletişim Formu', [
+    send_mail(config('notify.default'), 'WBUZZ NETWORK Web Sitesi İletişim Formu', mail_table('İletişim Formu', [
         'Adı Soyadı' => $d['full_name'],
         'E-Mail Adresi' => $d['email'],
         'Telefon' => $d['phone'],

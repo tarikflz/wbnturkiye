@@ -22,7 +22,7 @@ return [
         'username' => '',
         'password' => '',
         'from_email' => 'wbnturkiye@gmail.com',
-        'from_name' => 'WBN Türkiye',
+        'from_name' => 'WBUZZ NETWORK',
         'reply_to' => 'wbnturkiye@gmail.com',
     ],
     'notify' => [

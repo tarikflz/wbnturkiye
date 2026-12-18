@@ -3,8 +3,8 @@ require __DIR__ . '/_app.php';
 
 layout_start([
     'footer_cta' => false,
-    'title' => 'WBN Türkiye | Uzman Danışmanlığı',
-    'description' => 'WBN Türkiye üyeleri için uzman danışmanlığı: girişimcilik, pazarlama, teknoloji, liderlik ve kariyer alanlarında uzmanlarla birebir video görüşme.',
+    'title' => 'WBUZZ NETWORK | Uzman Danışmanlığı',
+    'description' => 'WBUZZ NETWORK üyeleri için uzman danışmanlığı: girişimcilik, pazarlama, teknoloji, liderlik ve kariyer alanlarında uzmanlarla birebir video görüşme.',
     'css' => ['pages/member-form'],
     'js' => ['forms'],
     'active' => 'danismanlik',
@@ -14,8 +14,8 @@ layout_start([
 <section class="page-hero">
   <div class="container hero-grid">
     <div>
-      <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBN Türkiye logosu" width="188" height="94">
-      <div class="eyebrow">WBN Türkiye</div>
+      <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBUZZ NETWORK logosu" width="188" height="94">
+      <div class="eyebrow">WBUZZ NETWORK</div>
       <h1>Uzman Danışmanlığı</h1>
       <p class="hero-copy">
         Girişimcilik, pazarlama, teknoloji, liderlik ve kariyer gibi alanlarda deneyimli uzmanlarla

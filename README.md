@@ -1,17 +1,17 @@
-# WBN Türkiye website
+# WBUZZ NETWORK website
 
-Pure PHP 8.1+ and MySQL site for WBN Türkiye, built from the HTML pages the customer delivered (kept unchanged in `original/`). There is no framework; the only dependency is PHPMailer, which is committed in `wbn_app/vendor/`, so the server doesn't need Composer.
+Pure PHP 8.1+ and MySQL site for WBUZZ NETWORK (wbuzznetwork.com), built from the HTML pages the customer delivered (kept unchanged in `original/`). There is no framework; the only dependency is PHPMailer, which is committed in `wbn_app/vendor/`, so the server doesn't need Composer.
 
 ## Layout
 
 ```
-public_html/   → upload to ~/public_html (web root)
-wbn_app/       → upload to ~/wbn_app (next to public_html, NOT inside it)
+public_html/   → upload to ~/public_html/wbuzznetwork.com (web root)
+wbn_app/       → upload to ~/wbn_app (in home root, OUTSIDE public_html)
 original/      → customer's original HTML files (reference only, do not upload)
 dev-router.php → local development only (do not upload)
 ```
 
-`public_html/_app.php` points to `../wbn_app`, and every page, the API and the admin panel load the app through it. If the app folder lives somewhere else, change only that line.
+`public_html/_app.php` automatically resolves `../wbn_app` (Docker / top-level folder) or `../../wbn_app` (cPanel `~/public_html/wbuzznetwork.com`), and every page, the API and the admin panel load the app through it.
 
 ## Local development (Docker)
 
@@ -60,4 +60,4 @@ Configure `nodyo` in `wbn_app/config.php` (never commit it): `base_url` (always 
 
 ## Deploy with a zip (no Git on the server)
 
-`./scripts/build-deploy-zip.sh` lints the PHP files and writes `dist/wbn-deploy-<date>.zip` containing `wbnturkiye.com/` (web root) and `wbn_app/`. Upload it to the server's home directory and run `cd ~ && unzip -o wbn-deploy-*.zip`. The zip never contains `config.php` or `storage/`, so `unzip -o` cannot overwrite the server's settings, receipts or logs. Files deleted from the project are not removed from the server, and new SQL files in `wbn_app/migrations/` still have to be imported by hand. Override the folder names with `WEB_DIR` / `APP_DIR` if they differ.
+`./scripts/build-deploy-zip.sh` lints the PHP files and writes `dist/wbn-deploy-<date>.zip` containing `public_html/wbuzznetwork.com/` (web root) and `wbn_app/`. Upload it to the server's home directory and run `cd ~ && unzip -o wbn-deploy-*.zip`. The zip never contains `config.php` or `storage/`, so `unzip -o` cannot overwrite the server's settings, receipts or logs. Files deleted from the project are not removed from the server, and new SQL files in `wbn_app/migrations/` still have to be imported by hand. Override the folder names with `WEB_DIR` / `APP_DIR` if they differ.

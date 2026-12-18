@@ -217,7 +217,7 @@ function decide_application(string $type, string $ref, string $decision, string 
     $name = $type === 'corporate' ? $app['applicant_name'] : $app['full_name'];
     $body = sanitize_mail_html($emailHtml) ?: default_decision_html($type, $decision, $name);
     $label = $type === 'corporate' ? 'Kurumsal Üyelik Başvurunuz' : 'Yeni Üye Başvurunuz';
-    $subject = 'WBN Türkiye | ' . $label . ($decision === 'approved' ? ' Onaylandı' : ' Hakkında');
+    $subject = 'WBUZZ NETWORK | ' . $label . ($decision === 'approved' ? ' Onaylandı' : ' Hakkında');
 
     $sent = send_mail([$email], $subject, mail_layout($body));
 
@@ -241,12 +241,12 @@ function default_decision_html(string $type, string $decision, string $name): st
     $label = $type === 'corporate' ? 'Kurumsal Üyelik Başvurunuz' : 'Yeni Üye Başvurunuz';
     if ($decision === 'rejected') {
         return '<p><strong>Merhaba ' . e($name) . ',</strong></p>'
-            . "<p>WBN Türkiye $label değerlendirilmiş ve başvurunuz onaylanmamıştır.</p>"
-            . "<p>WBN Türkiye'ye göstermiş olduğunuz ilgi ve başvurunuz için teşekkür ederiz.</p>";
+            . "<p>WBUZZ NETWORK $label değerlendirilmiş ve başvurunuz onaylanmamıştır.</p>"
+            . "<p>WBUZZ NETWORK'e göstermiş olduğunuz ilgi ve başvurunuz için teşekkür ederiz.</p>";
     }
     return sanitize_mail_html(
         '<p><strong>Merhaba ' . e($name) . ',</strong></p>'
-        . "<p>WBN Türkiye $label değerlendirilmiş ve başvurunuz onaylanmıştır.</p>"
+        . "<p>WBUZZ NETWORK $label değerlendirilmiş ve başvurunuz onaylanmıştır.</p>"
         . '<p>Topluluğumuza hoş geldiniz.</p>'
     );
 }

@@ -8,7 +8,7 @@ header('Cache-Control: no-store');
 
 layout_start([
     'footer_cta' => false,
-    'title' => 'WBN Türkiye | Giriş',
+    'title' => 'WBUZZ NETWORK | Giriş',
     'description' => 'Giriş bağlantısı.',
     'css' => ['pages/member-form'],
     'noindex' => true,

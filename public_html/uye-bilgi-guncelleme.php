@@ -3,8 +3,8 @@ require __DIR__ . '/_app.php';
 
 layout_start([
     'footer_cta' => false, // sayfada zaten katılım çağrısı/form var
-    'title' => 'WBN Türkiye | Üye Bilgi Güncelleme Formu',
-    'description' => 'WBN Türkiye üyeleri için bilgi güncelleme formu: iletişim, kurum ve ilgi alanı bilgilerinizi güncel tutarak topluluktan haberdar olun.',
+    'title' => 'WBUZZ NETWORK | Üye Bilgi Güncelleme Formu',
+    'description' => 'WBUZZ NETWORK üyeleri için bilgi güncelleme formu: iletişim, kurum ve ilgi alanı bilgilerinizi güncel tutarak topluluktan haberdar olun.',
     'css' => ['pages/member-form'],
     'js' => ['forms', 'pages/member-form'],
     'active' => 'uye-bilgi-guncelleme',
@@ -13,17 +13,17 @@ layout_start([
 <section class="page-hero">
   <div class="container hero-grid">
     <div>
-      <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBN Türkiye logosu" width="188" height="94">
-      <div class="eyebrow">WBN Türkiye</div>
+      <img class="brand-logo" src="<?= e(asset('img/wbn-logo-white.png')) ?>" alt="WBUZZ NETWORK logosu" width="188" height="94">
+      <div class="eyebrow">WBUZZ NETWORK</div>
       <h1>Üye Bilgi Güncelleme Formu</h1>
       <p class="hero-copy">
-        İletişim ve profesyonel bilgilerinizi güncelleyerek WBN Türkiye topluluk iletişiminin,
+        İletişim ve profesyonel bilgilerinizi güncelleyerek WBUZZ NETWORK topluluk iletişiminin,
         etkinliklerin ve çalışma alanlarının daha doğru planlanmasına katkı sağlayabilirsiniz.
       </p>
     </div>
     <aside class="hero-note">
       <strong>Bilgilerinizi güncel tutun</strong>
-      <p>Formdaki zorunlu alanları eksiksiz doldurun. Gönderilen yanıtlar WBN Türkiye ekibine e-posta olarak iletilir.</p>
+      <p>Formdaki zorunlu alanları eksiksiz doldurun. Gönderilen yanıtlar WBUZZ NETWORK ekibine e-posta olarak iletilir.</p>
     </aside>
   </div>
 </section>
@@ -74,7 +74,7 @@ layout_start([
           <div class="kvkk-box">
             <label class="choice">
               <input type="checkbox" name="kvkk" value="Onaylandı" required>
-              <span><strong><a href="/kvkk" target="_blank" class="kvkk-link">KVKK ve Gizlilik</a> Onayı:</strong> Bilgilerimin WBN Türkiye üyelik ve iletişim süreçleri kapsamında işlenmesini kabul ediyorum.</span>
+              <span><strong><a href="/kvkk" target="_blank" class="kvkk-link">KVKK ve Gizlilik</a> Onayı:</strong> Bilgilerimin WBUZZ NETWORK üyelik ve iletişim süreçleri kapsamında işlenmesini kabul ediyorum.</span>
             </label>
           </div>
         </div>
@@ -128,10 +128,10 @@ layout_start([
         </div>
 
         <div class="section-block">
-          <div class="section-title"><span>04</span> WBN Katılım Bilgileri</div>
+          <div class="section-title"><span>04</span> WBUZZ NETWORK Katılım Bilgileri</div>
 
           <div class="field full" style="margin-bottom:22px;">
-            <label>9. WBN etkinliklerine şimdiye kadar katıldınız mı?</label>
+            <label>9. WBUZZ NETWORK etkinliklerine şimdiye kadar katıldınız mı?</label>
             <div class="choice-grid">
               <label class="choice"><input type="radio" name="attended_events" value="Evet"><span>Evet</span></label>
               <label class="choice"><input type="radio" name="attended_events" value="Hayır"><span>Hayır</span></label>
@@ -139,7 +139,7 @@ layout_start([
           </div>
 
           <div class="field full">
-            <label>10. WBN içinde aktif olarak yer almak istediğiniz alanlar</label>
+            <label>10. WBUZZ NETWORK içinde aktif olarak yer almak istediğiniz alanlar</label>
             <div class="choice-grid">
               <?php foreach (ACTIVE_AREA_OPTIONS as $option): ?>
               <label class="choice"><input type="checkbox" name="active_areas[]" value="<?= e($option) ?>"><span><?= e($option) ?></span></label>
@@ -157,7 +157,7 @@ layout_start([
           <div class="section-title"><span>05</span> KVKK & Ek Bilgi</div>
 
           <div class="field full" style="margin-bottom:22px;">
-            <label>11. Bilgilerinizde değişiklik olduğunda WBN veri tabanını güncel tutabilmek için bize bilgi vermeyi kabul ediyor musunuz? (KVKK)</label>
+            <label>11. Bilgilerinizde değişiklik olduğunda WBUZZ NETWORK veri tabanını güncel tutabilmek için bize bilgi vermeyi kabul ediyor musunuz? (KVKK)</label>
             <div class="choice-grid">
               <label class="choice">
                 <input type="checkbox" name="database_update_consent" value="Evet">
@@ -176,7 +176,7 @@ layout_start([
         <div class="submit-area">
           <button class="submit-button" type="submit">Bilgilerimi Güncelle</button>
           <p class="form-note">
-            Gönderdiğiniz bilgiler WBN Türkiye ekibine iletilir ve yalnızca üyelik süreçleri kapsamında kullanılır.
+            Gönderdiğiniz bilgiler WBUZZ NETWORK ekibine iletilir ve yalnızca üyelik süreçleri kapsamında kullanılır.
           </p>
         </div>
       </form>

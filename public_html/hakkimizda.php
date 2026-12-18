@@ -2,8 +2,8 @@
 require __DIR__ . '/_app.php';
 
 layout_start([
-    'title' => 'WBN Türkiye | Hakkımızda',
-    'description' => 'WBN Türkiye hakkında: kadın liderleri ortak değerler, güçlü bağlar, mentorluk ve sosyal etki etrafında buluşturan seçkin topluluk.',
+    'title' => 'WBUZZ NETWORK | Hakkımızda',
+    'description' => 'WBUZZ NETWORK hakkında: kadın liderleri ortak değerler, güçlü bağlar, mentorluk ve sosyal etki etrafında buluşturan seçkin topluluk.',
     'css' => ['pages/content'],
     'active' => 'hakkimizda',
 ]);
@@ -12,10 +12,10 @@ layout_start([
   <section class="about-hero">
     <div class="container">
       <div class="hero-copy">
-        <div class="eyebrow">WBN Türkiye</div>
+        <div class="eyebrow">WBUZZ NETWORK</div>
         <h1>Güçlü Kadınlar.<span>Ortak Bir Gelecek.</span></h1>
         <p class="hero-lead">
-          WBN Türkiye, farklı sektörlerden kadın liderleri ortak değerler, güçlü bağlar,
+          WBUZZ NETWORK, farklı sektörlerden kadın liderleri ortak değerler, güçlü bağlar,
           deneyim paylaşımı ve sosyal etki etrafında buluşturan seçkin bir topluluktur.
         </p>
       </div>
@@ -30,7 +30,7 @@ layout_start([
       </div>
       <div class="about-copy">
         <p>
-          WBN Türkiye; finans, bankacılık, sigortacılık, teknoloji, perakende, üretim,
+          WBUZZ NETWORK; finans, bankacılık, sigortacılık, teknoloji, perakende, üretim,
           sağlık, medya, hukuk, danışmanlık ve farklı iş kollarından kadın liderleri
           aynı toplulukta bir araya getirir.
         </p>
@@ -42,7 +42,7 @@ layout_start([
           oluşturmayı amaçlıyoruz.
         </p>
         <p>
-          WBN Türkiye için güçlü bir network, yalnızca tanışıklıklar bütünü değildir;
+          WBUZZ NETWORK için güçlü bir network, yalnızca tanışıklıklar bütünü değildir;
           birbirini destekleyen, bilgi ve fırsat paylaşan, birlikte değer üreten
           sürdürülebilir bir ekosistemdir.
         </p>
@@ -55,7 +55,7 @@ layout_start([
       <div class="center-head">
         <p class="section-kicker">Bizi Bir Araya Getiren Değerler</p>
         <h2 class="section-title">Liderlik. Dayanışma. Sosyal Etki.</h2>
-        <p>WBN Türkiye'nin topluluk yaklaşımı üç temel değer etrafında şekillenir.</p>
+        <p>WBUZZ NETWORK'ün topluluk yaklaşımı üç temel değer etrafında şekillenir.</p>
       </div>
 
       <div class="pillar-grid">
@@ -95,7 +95,7 @@ layout_start([
         <p class="section-kicker">Etki Odağımız</p>
         <h2 class="section-title">Birlikte büyüyen bir topluluk, birlikte çoğalan etki.</h2>
         <p>
-          WBN Türkiye'nin sosyal etki yaklaşımı; eğitim, mentorluk, staj ve
+          WBUZZ NETWORK'ün sosyal etki yaklaşımı; eğitim, mentorluk, staj ve
           kariyer fırsatları üzerinden genç kadınların geleceğine katkı sunmayı
           ve kadın liderler arasında kalıcı bir dayanışma ağı oluşturmayı kapsar.
         </p>
@@ -128,12 +128,12 @@ layout_start([
         <p class="section-kicker">Çok Sektörlü Topluluk</p>
         <h2 class="section-title">Farklı uzmanlıklar. Ortak değerler.</h2>
         <p>
-          WBN Türkiye, finans ve teknoloji başta olmak üzere farklı sektörlerden
+          WBUZZ NETWORK, finans ve teknoloji başta olmak üzere farklı sektörlerden
           kadın liderleri aynı etkileşim ağı içinde buluşturur.
         </p>
       </div>
 
-      <div class="chips" aria-label="WBN Türkiye sektörleri">
+      <div class="chips" aria-label="WBUZZ NETWORK sektörleri">
         <span class="chip">Finans</span>
         <span class="chip">Bankacılık</span>
         <span class="chip">Sigortacılık</span>
@@ -163,10 +163,10 @@ layout_start([
   <section class="why-section">
     <div class="container">
       <div class="why-head">
-        <p class="section-kicker">Neden WBN Türkiye?</p>
+        <p class="section-kicker">Neden WBUZZ NETWORK?</p>
         <h2 class="section-title">Güçlü bağlantılardan daha fazlası.</h2>
         <p class="why-intro">
-          WBN Türkiye, kadın liderlerin yalnızca bir araya geldiği bir network yapısı olmanın ötesinde;
+          WBUZZ NETWORK, kadın liderlerin yalnızca bir araya geldiği bir network yapısı olmanın ötesinde;
           deneyimin paylaşıldığı, güvene dayalı ilişkilerin geliştiği, yeni iş birliklerinin doğduğu
           ve toplumsal etkinin birlikte büyütüldüğü çok katmanlı bir etkileşim alanı sunar. Farklı
           sektörlerden kadın liderleri ortak değerler etrafında buluşturarak profesyonel gelişimi,

@@ -16,7 +16,7 @@ header('X-Robots-Tag: noindex, nofollow');
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-  <title>WBN Türkiye | Yönetim Paneli</title>
+  <title>WBUZZ NETWORK | Yönetim Paneli</title>
   <link rel="icon" type="image/png" sizes="48x48" href="<?= e(asset('img/favicon-48.png')) ?>">
   <link rel="apple-touch-icon" href="<?= e(asset('img/favicon.png')) ?>">
 
@@ -30,7 +30,7 @@ header('X-Robots-Tag: noindex, nofollow');
 <div class="app">
   <aside class="sidebar">
     <div class="brand">
-      <small>WBN Türkiye</small>
+      <small>WBUZZ NETWORK</small>
       <strong>Yönetim Paneli</strong>
     </div>
 
@@ -454,7 +454,7 @@ header('X-Robots-Tag: noindex, nofollow');
               </div>
               <div class="mail-content">
                 <p><strong id="corporateApproveEmailName" data-mail-editable="true">Merhaba,</strong></p>
-                <p data-mail-editable="true">WBN Türkiye Kurumsal Üyelik Başvurunuz değerlendirilmiş ve başvurunuz onaylanmıştır.</p>
+                <p data-mail-editable="true">WBUZZ NETWORK Kurumsal Üyelik Başvurunuz değerlendirilmiş ve başvurunuz onaylanmıştır.</p>
                 <p data-mail-editable="true">Topluluğumuza hoş geldiniz.</p>
               </div>
             </div>
@@ -469,8 +469,8 @@ header('X-Robots-Tag: noindex, nofollow');
               </div>
               <div class="mail-content">
                 <p><strong id="corporateRejectEmailName" data-mail-editable="true">Merhaba,</strong></p>
-                <p data-mail-editable="true">WBN Türkiye Kurumsal Üyelik Başvurunuz değerlendirilmiş ve başvurunuz onaylanmamıştır.</p>
-                <p data-mail-editable="true">WBN Türkiye'ye göstermiş olduğunuz ilgi ve başvurunuz için teşekkür ederiz.</p>
+                <p data-mail-editable="true">WBUZZ NETWORK Kurumsal Üyelik Başvurunuz değerlendirilmiş ve başvurunuz onaylanmamıştır.</p>
+                <p data-mail-editable="true">WBUZZ NETWORK'e göstermiş olduğunuz ilgi ve başvurunuz için teşekkür ederiz.</p>
               </div>
             </div>
           </div>
@@ -533,7 +533,7 @@ header('X-Robots-Tag: noindex, nofollow');
               </div>
               <div class="mail-content">
                 <p><strong id="emailPreviewName" data-mail-editable="true">Merhaba,</strong></p>
-                <p data-mail-editable="true">WBN Türkiye Yeni Üye Başvurunuz değerlendirilmiş ve üyeliğiniz onaylanmıştır.</p>
+                <p data-mail-editable="true">WBUZZ NETWORK Yeni Üye Başvurunuz değerlendirilmiş ve üyeliğiniz onaylanmıştır.</p>
                 <p data-mail-editable="true">Topluluğumuza hoş geldiniz.</p>
               </div>
             </div>
@@ -548,7 +548,7 @@ header('X-Robots-Tag: noindex, nofollow');
               </div>
               <div class="mail-content">
                 <p><strong id="rejectEmailPreviewName" data-mail-editable="true">Merhaba,</strong></p>
-                <p data-mail-editable="true">WBN Türkiye Yeni Üye Başvurunuz değerlendirilmiş ve üyeliğiniz onaylanmamıştır.</p>
+                <p data-mail-editable="true">WBUZZ NETWORK Yeni Üye Başvurunuz değerlendirilmiş ve üyeliğiniz onaylanmamıştır.</p>
                 <p data-mail-editable="true">Topluluğumuza göstermiş olduğunuz ilgi ve başvurunuz için teşekkür ederiz.</p>
               </div>
             </div>
@@ -659,7 +659,7 @@ header('X-Robots-Tag: noindex, nofollow');
       <div class="page-top">
         <div>
           <h1>Nodyo Görüşmeleri</h1>
-          <p>WBN Türkiye üyelerinin hangi Nody (uzman) ile görüştüğü burada listelenecek.</p>
+          <p>WBUZZ NETWORK üyelerinin hangi Nody (uzman) ile görüştüğü burada listelenecek.</p>
         </div>
       </div>
       <div class="table-card">
@@ -691,7 +691,7 @@ header('X-Robots-Tag: noindex, nofollow');
         <form class="panel-body event-form" id="eventForm" novalidate>
           <label>Etkinlik tarihi (sıralama için) *<input type="date" name="event_date" required></label>
           <label>Bitiş tarihi <small>Çok günlü/haftalı programlarda doldurun; bu tarih geçince etkinlik "Geçmiş Etkinlikler"e taşınır. Boşsa etkinlik tarihi esas alınır.</small><input type="date" name="end_date"></label>
-          <label>Başlık *<input name="title" maxlength="150" placeholder="WBN CONNECT |" required></label>
+          <label>Başlık *<input name="title" maxlength="150" placeholder="WBUZZ NETWORK CONNECT |" required></label>
           <label>Başlığın ikinci satırı (mor)<input name="title_accent" maxlength="190" placeholder="FUTURE IN ACTION"></label>
           <label>Alt başlık<input name="subtitle" maxlength="190" placeholder="Yapay Zekâ ve Sürdürülebilirlik"></label>
           <label>Tarih / saat metni *<input name="date_text" maxlength="190" placeholder="10 Aralık 2026 | 16.00–20.00" required></label>
@@ -699,7 +699,7 @@ header('X-Robots-Tag: noindex, nofollow');
           <label>Kısa açıklama<textarea name="summary" rows="3" maxlength="2000"></textarea></label>
           <label>Program <small>Her satır bir madde: <code>saat | başlık | konuşmacı</code>. Saat ve konuşmacı boş bırakılabilir (yalnızca başlık yazın).</small>
             <textarea name="program_text" rows="7" maxlength="6000" placeholder="16.00–16.45 | Yapay Zekâ ile Geleceği Anlamak | Dr. Ad Soyad · Kurum"></textarea></label>
-          <label>İş birliği satırı<input name="partners" maxlength="250" placeholder="WBN Türkiye | MetropolCard İş Birliği"></label>
+          <label>İş birliği satırı<input name="partners" maxlength="250" placeholder="WBUZZ NETWORK | MetropolCard İş Birliği"></label>
           <label>Ücret bilgisi <small>Kalın yazmak için **iki yıldız** arasına alın.</small><input name="price_text" maxlength="500"></label>
           <label>Kayıt bağlantısı (https://...)<input type="url" name="register_url" maxlength="300"></label>
           <div class="event-form-actions">

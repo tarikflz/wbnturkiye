@@ -2,8 +2,8 @@
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__logo" href="/" aria-label="WBN Türkiye ana sayfa">
-      <img src="<?= e(asset('img/wbn-logo.png')) ?>" alt="WBN Türkiye" width="120" height="55">
+    <a class="site-header__logo" href="/" aria-label="WBUZZ NETWORK ana sayfa">
+      <img src="<?= e(asset('img/wbn-logo.png')) ?>" alt="WBUZZ NETWORK" width="120" height="55">
     </a>
 
     <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menüyü aç">

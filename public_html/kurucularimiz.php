@@ -2,8 +2,8 @@
 require __DIR__ . '/_app.php';
 
 layout_start([
-    'title' => 'WBN Türkiye | Kurucularımız',
-    'description' => 'WBN Türkiye kurucuları Olcay Çat ve Tülin Çakmak’ın topluluğun doğuşunu anlattığı hikâye.',
+    'title' => 'WBUZZ NETWORK | Kurucularımız',
+    'description' => 'WBUZZ NETWORK kurucuları Olcay Çat ve Tülin Çakmak’ın topluluğun doğuşunu anlattığı hikâye.',
     'css' => ['pages/kurucular'],
     'active' => 'kurucularimiz',
 ]);
@@ -11,7 +11,7 @@ layout_start([
 <main id="main" tabindex="-1">
   <section class="founders-hero">
     <div class="container">
-      <div class="founders-eyebrow">WBN Türkiye</div>
+      <div class="founders-eyebrow">WBUZZ NETWORK</div>
       <h1 class="founders-title">Kurucularımız</h1>
     </div>
   </section>
@@ -32,11 +32,11 @@ layout_start([
         </p>
 
         <p>
-          Bizim için WBN, yalnızca kadınları bir araya getiren bir ağ değil; kurulan her bağın yeni bir fırsata, paylaşılan her deneyimin yeni bir fikre, dayanışmanın ise daha güçlü bir geleceğe dönüşebileceği ortak bir yolculuk.
+          Bizim için WBUZZ NETWORK, yalnızca kadınları bir araya getiren bir ağ değil; kurulan her bağın yeni bir fırsata, paylaşılan her deneyimin yeni bir fikre, dayanışmanın ise daha güçlü bir geleceğe dönüşebileceği ortak bir yolculuk.
         </p>
 
         <p>
-          Bu yolculuğun bir başka anlamı daha var: Bugünün kadınları arasında kurulan güçlü bağların, yarının kadınlarına yeni yollar açması. TEV iş birliğiyle yürüttüğümüz WBN Türkiye Geleceğin Arıları Burs Fonu da bu inancımızın en değerli parçalarından biri.
+          Bu yolculuğun bir başka anlamı daha var: Bugünün kadınları arasında kurulan güçlü bağların, yarının kadınlarına yeni yollar açması. TEV iş birliğiyle yürüttüğümüz WBUZZ NETWORK Geleceğin Arıları Burs Fonu da bu inancımızın en değerli parçalarından biri.
         </p>
 
         <div class="founders-closing">
@@ -50,7 +50,7 @@ layout_start([
 
           <div class="founders-signature">
             <strong>Olcay Çat &amp; Tülin Çakmak</strong>
-            <span>WBN Türkiye Kurucu Ortakları</span>
+            <span>WBUZZ NETWORK Kurucu Ortakları</span>
           </div>
         </div>
       </div>

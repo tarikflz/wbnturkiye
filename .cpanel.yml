@@ -6,5 +6,6 @@
 # --delete kullanılmaz: sunucudaki config.php, storage/receipts ve storage/logs asla silinmez/ezilmez.
 deployment:
   tasks:
-    - /bin/rsync -rlt --exclude='.DS_Store' public_html/ $HOME/wbnturkiye.com/
+    - /bin/mkdir -p $HOME/public_html/wbuzznetwork.com
+    - /bin/rsync -rlt --exclude='.DS_Store' public_html/ $HOME/public_html/wbuzznetwork.com/
     - /bin/rsync -rlt --exclude='.DS_Store' --exclude='config.php' --exclude='config.docker.php' --exclude='storage/receipts/' --exclude='storage/logs/' wbn_app/ $HOME/wbn_app/

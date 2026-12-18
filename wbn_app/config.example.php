@@ -6,7 +6,7 @@ return [
     'app' => [
         // 'production' ortamında hatalar ekrana basılmaz, storage/logs altına yazılır.
         'env' => 'production',
-        'base_url' => 'https://wbnturkiye.com',
+        'base_url' => 'https://wbuzznetwork.com',
         'timezone' => 'Europe/Istanbul',
     ],
 
@@ -28,7 +28,7 @@ return [
         'username' => 'wbnturkiye@gmail.com',
         'password' => '',
         'from_email' => 'wbnturkiye@gmail.com',
-        'from_name' => 'WBN Türkiye',
+        'from_name' => 'WBUZZ NETWORK',
         'reply_to' => 'wbnturkiye@gmail.com',
     ],
 

@@ -3,8 +3,8 @@ require __DIR__ . '/_app.php';
 
 // Menüde linki yok; yalnızca İcra Kurulumuz sayfasındaki bağlantıdan erişilir.
 layout_start([
-    'title' => 'WBN Türkiye | İcra Kurulumuz 2025',
-    'description' => 'WBN Türkiye İcra Kurulu 2025 üyeleri: topluluğumuzu geçen dönem birlikte yöneten kadın liderlerle tanışın.',
+    'title' => 'WBUZZ NETWORK | İcra Kurulumuz 2025',
+    'description' => 'WBUZZ NETWORK İcra Kurulu 2025 üyeleri: topluluğumuzu geçen dönem birlikte yöneten kadın liderlerle tanışın.',
     'css' => ['pages/ekip'],
     'active' => 'icra-kurulu',
 ]);
@@ -24,7 +24,7 @@ $members = [
 <main id="main" tabindex="-1">
   <section class="board-hero" data-year="2025">
     <div class="container">
-      <div class="board-eyebrow">WBN Türkiye</div>
+      <div class="board-eyebrow">WBUZZ NETWORK</div>
       <h1 class="board-title">İcra Kurulu <span>2025</span></h1>
     </div>
   </section>

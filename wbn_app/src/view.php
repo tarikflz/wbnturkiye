@@ -19,7 +19,7 @@ const NAV_ITEMS = [
         'gecmis-etkinlikler' => ['/gecmis-etkinlikler', 'Geçmiş Etkinlikler'],
     ]],
     'is-birlikleri' => ['/is-birliklerimiz', 'İş Birliklerimiz', [
-        'wbn-ayricaliklari' => [null, 'WBN Ayrıcalıkları'],
+        'wbn-ayricaliklari' => [null, 'WBUZZ NETWORK Ayrıcalıkları'],
     ]],
 ];
 
